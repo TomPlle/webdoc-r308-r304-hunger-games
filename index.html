@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moisson sur le box-office — Sunrise on the Reaping</title>
+<meta name="claude:search" content="Webdocumentaire animé sur le démarrage au box-office du film The Hunger Games: Sunrise on the Reaping : cinq chapitres, une frise de toute la saga avec les affiches, les personnages et leurs interprètes, une chronologie chiffrée et un décrypteur interactif des contradictions entre sources. Esthétique sombre de dossier d’archives sous un lever de soleil ambre et braise, avec graphiques animés, niveaux de fiabilité et registre des sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: enquête de rédaction, sobre et précise ; la mise en scène vient du film, jamais des chiffres.
+   IDEA: le dossier de contrôle du Capitole : chaque chiffre est une pièce tamponnée (officiel, presse ou tiers, estimation).
+   PICTURE: l’aube sur l’arène qui se lève à l’ouverture, braises qui montent, affiche du film en vitrine.
+   COLOUR and TYPE: noir profond, ardoise, blanc cassé ; or ambré, orange brûlé, rouge braise. Cinzel + IBM Plex Sans/Mono.
+   LAYOUT: bandes pleine largeur, 1240px, cinq chapitres numérotés, navigation collante, chrono de soutenance. */
+:root{
+  color-scheme:dark;
+  --bg:#0d0b0a;--bg2:#13100e;--panel:#1a1613;--panel2:#221d19;
+  --line:#2c2724;--line2:#3d3631;
+  --ink:#efe7d8;--ink2:#cbc2b3;--mute:#9a9185;
+  --amber:#f2b552;--orange:#e2692a;
+  --c-off:#cf8d25;--c-tie:#5a88d6;--c-est:#d9442a;--c-dim:#6a625b;
+  --serif:'Cinzel',Georgia,'Times New Roman',serif;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+p{margin:0 0 .8em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{position:relative;padding:clamp(56px,7vw,110px) max(5vw,16px);border-top:1px solid var(--line)}
+.alt{background:var(--bg2)}
+.n{white-space:nowrap}
+.scroll{overflow-x:auto}
+
+/* barre de progression + navigation */
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;background:linear-gradient(90deg,var(--c-est),var(--amber));transform-origin:left;transform:scaleX(0)}
+.top{z-index:40;display:flex;align-items:center;gap:14px;padding:6px max(3vw,12px);background:rgba(13,11,10,.88);border-bottom:1px solid var(--line);flex-wrap:wrap}
+@media(min-width:901px){.top{position:sticky;top:0;backdrop-filter:blur(10px)}}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 15px var(--serif);white-space:nowrap;min-height:44px}
+.emb{width:30px;height:30px;flex:none}
+.top nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.top nav a{flex:none;display:flex;align-items:center;gap:7px;padding:8px 11px;min-height:44px;color:var(--ink2);text-decoration:none;font-size:14.5px;border-radius:6px;transition:background .2s,color .2s}
+.top nav a:hover,.top nav a.on{color:var(--ink);background:var(--panel)}
+kbd{font:500 13px var(--mono);border:1px solid var(--line2);border-radius:4px;padding:0 6px;color:var(--mute);line-height:1.5}
+.top nav a.on kbd{border-color:var(--c-off);color:var(--amber)}
+.cbtn{flex:none;min-height:40px;padding:6px 12px;border:1px solid var(--line2);background:var(--panel);color:var(--ink2);border-radius:6px;font:500 14px var(--sans);cursor:pointer;display:flex;align-items:center;gap:8px}
+.cbtn:hover{color:var(--ink);border-color:var(--c-off)}
+
+/* héros */
+.hero{position:relative;isolation:isolate;min-height:min(calc(100svh - 58px),1000px);display:flex;flex-direction:column;padding:clamp(24px,4vw,52px) max(5vw,16px) clamp(16px,2.5vw,28px);overflow:hidden}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+#embers{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.2) 0 1px,transparent 1px 4px),radial-gradient(ellipse at 30% 30%,transparent 40%,rgba(0,0,0,.45))}
+.sunrise{animation:rise 3.2s cubic-bezier(.16,.8,.24,1) both}
+@keyframes rise{from{transform:translateY(190px)}to{transform:none}}
+.fly{animation:fly 38s linear infinite}
+.fly.f2{animation-duration:52s;animation-delay:-20s}
+@keyframes fly{from{transform:translate(-1100px,60px)}to{transform:translate(1100px,-90px)}}
+.flap{transform-box:fill-box;transform-origin:center;animation:flap 1.1s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(.35)}}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);gap:clamp(20px,4vw,60px);align-items:center;max-width:1240px;margin:0 auto;width:100%}
+.hin>*{animation:up 1s var(--ease) both;animation-delay:calc(var(--i,0)*130ms + .25s)}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.kick{font:500 13px var(--mono);color:var(--amber);margin:0 0 14px}
+h1{margin:0;font-family:var(--serif);line-height:1.02;text-wrap:balance}
+h1 .t1{display:block;font-weight:900;font-size:clamp(40px,5.2vw,76px);color:var(--ink);text-shadow:0 2px 30px rgba(0,0,0,.6)}
+h1 .t2{display:block;font-weight:500;font-size:clamp(19px,2.2vw,29px);color:var(--amber);margin-top:14px;line-height:1.25}
+h1 .t2 i{font-style:normal;color:var(--ink)}
+.chapo{font-size:clamp(16px,1.25vw,18px);color:var(--ink2);max-width:62ch;margin:18px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line2);background:rgba(13,11,10,.6);border-radius:20px;padding:4px 13px;font-size:14px;color:var(--ink2)}
+.chips b{color:var(--amber);font-weight:500}
+.pwrap{justify-self:center;perspective:1100px;animation:up 1.2s var(--ease) .6s both}
+.pfloat{animation:float 7s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-14px)}}
+.ptilt{position:relative;width:min(230px,55vw);aspect-ratio:2/3;border-radius:10px;overflow:hidden;transform:rotateY(var(--ry,-8deg)) rotateX(var(--rx,3deg));transition:transform .25s ease-out;box-shadow:0 40px 90px -30px rgba(226,105,42,.75),0 0 0 1px rgba(242,181,82,.4)}
+.ptilt img{width:100%;height:100%;object-fit:cover;display:block}
+.ptilt::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--sx,30%) var(--sy,20%),rgba(255,235,190,.35),transparent 45%);mix-blend-mode:screen;pointer-events:none}
+.pcap{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
+.three{max-width:1240px;width:100%;margin:auto auto 0;padding-top:clamp(24px,4vh,80px)}
+.three h2{font:600 15px var(--sans);margin:0 0 10px;text-shadow:0 1px 8px #000}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.f3{background:rgba(14,11,10,.84);border:1px solid var(--line2);border-radius:8px;padding:14px 18px;backdrop-filter:blur(6px);animation:up 1s var(--ease) both;animation-delay:calc(var(--i)*150ms + 1.1s)}
+.f3 .v{display:block;font:600 clamp(34px,3.8vw,52px)/1.05 var(--sans);letter-spacing:-.02em;margin:10px 0 6px;white-space:nowrap}
+.f3 .v small{font-size:.45em;font-weight:500;margin-left:4px;color:var(--ink2)}
+.f3.err .v .cu{position:relative}
+.f3.err .v .cu::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:4px;background:var(--c-est);transform-origin:left;transform:scaleX(0);animation:strike .6s var(--ease) 3.2s forwards}
+@keyframes strike{to{transform:scaleX(1)}}
+.f3 p{margin:0;font-size:14.5px;color:var(--ink2)}
+.f3 .mt{font-size:13px;color:var(--mute);margin-top:6px}
+
+/* badges */
+.lv{display:inline-flex;align-items:center;gap:7px;font:500 13px var(--sans);padding:2px 9px;border:1.5px solid;border-radius:4px;color:var(--ink);white-space:nowrap;line-height:1.5}
+.lv::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.lv-off{border-color:var(--c-off)}.lv-off::before{background:var(--c-off)}
+.lv-tie{border-color:var(--c-tie)}.lv-tie::before{background:var(--c-tie)}
+.lv-est{border-color:var(--c-est);border-style:dashed}.lv-est::before{background:var(--c-est)}
+.lv-err{border-color:var(--c-est);color:#ff9a80}.lv-err::before{content:"✗";background:none;width:auto;height:auto}
+.lv-ctx{border-color:var(--line2);color:var(--ink2)}.lv-ctx::before{background:var(--mute)}
+
+/* têtes de chapitre */
+.ch{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px 56px;align-items:end;margin-bottom:36px}
+.chn{display:flex;align-items:baseline;gap:12px;margin:0;font:500 14px var(--mono);color:var(--amber)}
+.chn b{font:900 clamp(44px,5vw,68px)/.9 var(--serif);color:transparent;-webkit-text-stroke:1.5px var(--c-off)}
+h2.t{font:700 clamp(28px,3.4vw,46px)/1.08 var(--serif);margin:.3em 0 0;text-wrap:balance}
+.meta{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px;color:var(--ink2)}
+.meta li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:8px}
+.meta b{color:var(--amber);font-weight:500}
+h3{font:600 19px/1.3 var(--sans);margin:0;text-wrap:balance}
+.lead{color:var(--ink2);font-size:17px;max-width:64ch}
+.note{font-size:14.5px;color:var(--ink2);border-left:2px solid var(--line2);padding:2px 0 2px 14px;margin:0}
+.note b{color:var(--ink)}
+.ded{display:inline-block;font:500 13px var(--mono);color:var(--amber);margin-right:6px}
+
+/* apparition au défilement */
+html.js [data-rv]{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0)*110ms)}
+html.js [data-rv].in{opacity:1;transform:none}
+html.js .stg:not(.in)>*{opacity:0}
+.stg.in>*{animation:up .8s var(--ease) backwards;animation-delay:calc(var(--d,0)*90ms)}
+
+/* chapitre 1 */
+.c1{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,40px);align-items:start}
+.rule{position:relative;background:linear-gradient(135deg,rgba(207,141,37,.14),rgba(217,68,42,.08));border:1px solid rgba(207,141,37,.45);border-radius:10px;padding:clamp(20px,3vw,32px)}
+.rule .tag{font:500 13px var(--mono);color:var(--amber);margin:0 0 12px}
+.rule ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:q}
+.rule li{counter-increment:q;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;font:600 clamp(18px,1.8vw,22px)/1.3 var(--sans)}
+.rule li::before{content:counter(q);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--c-off);font:700 18px var(--serif);color:var(--amber)}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.qc{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px}
+.qc::before{content:"“";position:absolute;right:18px;top:-6px;font:900 90px/1 var(--serif);color:rgba(207,141,37,.25)}
+.qc p{font-size:16.5px;color:var(--ink);line-height:1.55}
+.qc footer{font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.idgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;margin:0;font-size:14.5px}
+.idgrid dt{color:var(--mute)}.idgrid dd{margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:18px}
+.card .sub{font-size:14.5px;color:var(--mute);margin:-10px 0 0}
+.big{font:600 clamp(32px,3.6vw,46px)/1.05 var(--sans);letter-spacing:-.01em}
+.big small{font-size:15px;font-weight:500;color:var(--mute);margin-left:8px;letter-spacing:0}
+
+/* barres */
+.bars{display:grid;gap:16px}
+.row .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14.5px;margin-bottom:6px}
+.row .hd span{color:var(--ink2)}
+.row .hd b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row.me .hd span{color:var(--ink);font-weight:600}
+.trk{position:relative;height:14px;background:rgba(255,255,255,.025);border-radius:0 4px 4px 0}
+.trk i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--v)/var(--max)*100%);border-radius:0 4px 4px 0;background:var(--c,var(--c-dim));transform-origin:left;transition:transform 1.3s var(--ease)}
+.bars[data-thr] .trk::after{content:"";position:absolute;left:calc(var(--thr)/var(--max)*100%);top:-5px;bottom:-5px;border-left:2px solid var(--ink)}
+.c-off{--c:var(--c-off)}.c-tie{--c:var(--c-tie)}.c-est{--c:var(--c-est)}.c-dim{--c:var(--c-dim)}.c-sr{--c:linear-gradient(90deg,var(--orange),var(--amber))}
+.trk i.est{background:rgba(217,68,42,.28);box-shadow:inset 0 0 0 1.5px var(--c-est)}
+html.js .rv:not(.in) .trk i,html.js .rv:not(.in) .stk{transform:scaleX(0)}
+.bars .row:nth-child(2) .trk i{transition-delay:.12s}.bars .row:nth-child(3) .trk i{transition-delay:.24s}.bars .row:nth-child(4) .trk i{transition-delay:.36s}
+.stk{display:flex;gap:2px;height:32px;transform-origin:left;transition:transform 1.3s var(--ease)}
+.sg{position:relative;flex:none;height:100%;width:calc(var(--v)/var(--max)*100% - 2px);background:var(--c);display:flex;align-items:center;cursor:help}
+.sg:last-child{border-radius:0 4px 4px 0}
+.sg>span{display:block;padding:0 8px;font:600 13.5px var(--sans);white-space:nowrap;color:#1a120a}
+.sg.c-est>span{color:#fff}
+.sg .inc{position:absolute;left:0;top:0;bottom:0;width:calc(21/56*100%);background:repeating-linear-gradient(135deg,rgba(20,14,10,.55) 0 2.5px,transparent 2.5px 6px)}
+.sg.r{justify-content:flex-end}
+.tl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+
+/* graphiques SVG */
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tk{font-family:var(--sans);font-size:13px;fill:var(--mute)}
+.tk2{font-family:var(--sans);font-size:13px;fill:#6f675e}
+.vl{font-family:var(--sans);font-size:13px;font-weight:600;fill:var(--ink2)}
+.bl{font-family:var(--sans);font-size:13px;font-weight:500;fill:var(--amber);opacity:.85}
+.an{font-family:var(--sans);font-size:13.5px;font-weight:600;fill:var(--ink)}
+.an2{font-family:var(--sans);font-size:13px;fill:var(--mute)}
+.gl{stroke:#26211e;stroke-width:1}
+.hit{fill:transparent;cursor:help;outline:none}
+.hit:focus-visible{stroke:var(--amber);stroke-width:1.5}
+.pin circle{fill:var(--panel);stroke:var(--c-off);stroke-width:1.5;transition:fill .2s}
+.pin text{font-family:var(--sans);font-size:13px;font-weight:600;fill:var(--ink)}
+.pin.hl circle,.pin:hover circle,.pin:focus circle{fill:var(--c-off)}
+.pin.hl text,.pin:hover text,.pin:focus text{fill:#1a120a}
+.pin{cursor:help;outline:none}
+.draw{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 2s cubic-bezier(.4,.1,.2,1) .4s}
+.in .draw{stroke-dashoffset:0}
+.pop{opacity:0;transition:opacity .5s ease}
+.in .pop{opacity:1}
+.late{opacity:0;transition:opacity .9s ease 2.2s}
+.in .late{opacity:1}
+.gb{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1s var(--ease)}
+.in .gb{transform:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink2);margin:0 0 12px;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:8px}
+.sw{width:14px;height:14px;border-radius:3px;flex:none}
+.sw.ln{height:3px;border-radius:2px}
+.sw.dash{height:0;border-top:2px dashed var(--c-est);border-radius:0}
+.hatch{background:repeating-linear-gradient(135deg,#8d847b 0 2.5px,#2a241f 2.5px 6px)}
+.ms{transition:border-color .2s}
+
+/* saga */
+.sgctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.btn{min-height:44px;padding:10px 16px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:6px;font:500 15px var(--sans);cursor:pointer;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--c-off)}
+.btn[aria-pressed=true]{border-color:var(--c-off);background:rgba(207,141,37,.14)}
+.sagalist{position:relative;display:flex;gap:14px;padding-top:46px;padding-bottom:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#3d3631 transparent}
+.sagalist::before{content:"";position:absolute;left:0;right:0;top:30px;height:2px;background:linear-gradient(90deg,transparent,var(--line2) 4%,var(--line2) 96%,transparent)}
+.film{position:relative;flex:1 0 0;min-width:180px;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 10px 14px;transition:border-color .3s,transform .35s var(--ease)}
+.film:hover{border-color:var(--c-off);transform:translateY(-5px)}
+.film::before{content:"";position:absolute;left:50%;top:-23px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg2);border:2px solid var(--c-off)}
+.film .yr,.film .jx{position:absolute;left:0;right:0;top:-46px;text-align:center;font:600 13px var(--mono);color:var(--amber)}
+.film .jx{display:none}
+#saga[data-mode=story] .film .yr{display:none}
+#saga[data-mode=story] .film .jx{display:block}
+.film.me{border-color:var(--c-off);background:linear-gradient(180deg,rgba(207,141,37,.16),var(--panel) 50%)}
+.film.me::before{background:var(--c-off);box-shadow:0 0 0 6px rgba(207,141,37,.2)}
+.poster{position:relative;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:#211b17}
+.poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease),filter .6s}
+.film:not(.me) .poster img{filter:saturate(.7)}
+.film:hover .poster img{transform:scale(1.05);filter:none}
+.phx{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:14px;font:700 16px/1.25 var(--serif);color:var(--amber);background:radial-gradient(circle at 50% 70%,rgba(226,105,42,.5),#1a1310 70%)}
+.noimg img{display:none}.noimg .phx{display:grid}
+.film h3{font:700 15.5px/1.3 var(--serif);margin:12px 2px 2px}
+.film .en{font-size:13px;color:var(--mute);margin:0 2px 8px;font-style:italic}
+.film dl{margin:0 2px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:13.5px}
+.film dt{color:var(--mute)}.film dd{margin:0;color:var(--ink2)}
+.film dd b{color:var(--ink)}
+.film .tagme{position:absolute;top:18px;left:18px;z-index:1;background:var(--c-off);color:#1a120a;font:600 13px var(--sans);padding:2px 9px;border-radius:4px}
+.src{font-size:13.5px;color:var(--mute);margin:16px 0 0}
+
+/* tributs */
+.trgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.trib{position:relative;margin:0;border-radius:10px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:transform .4s var(--ease),border-color .3s,box-shadow .4s}
+.trib:hover,.trib:focus-visible{transform:translateY(-6px);border-color:var(--c-off);box-shadow:0 24px 50px -24px rgba(226,105,42,.6)}
+.trib .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3a2418,#171210)}
+.trib img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;filter:grayscale(1) contrast(1.15) brightness(.85);transition:filter .6s,transform .8s var(--ease)}
+.trib .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(226,105,42,.35),rgba(13,11,10,.88) 92%);mix-blend-mode:multiply;transition:opacity .5s}
+.trib:hover img,.trib:focus-visible img{filter:none;transform:scale(1.04)}
+.trib:hover .ph::after,.trib:focus-visible .ph::after{opacity:.4}
+.trib .dn{position:absolute;right:12px;top:8px;z-index:1;font:900 44px/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(242,181,82,.7)}
+.trib figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:14px 16px}
+.trib .di{display:inline-block;font:500 13px var(--mono);color:var(--amber);margin-bottom:2px}
+.trib b{display:block;font:700 18px/1.2 var(--serif);color:var(--ink)}
+.trib .ac{display:block;font-size:14px;color:var(--ink2)}
+
+/* fiches chiffres */
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.levels>div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14.5px;color:var(--ink2)}
+.levels p{margin:8px 0 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.qa{display:grid;gap:10px;margin:auto 0 0;border-top:1px solid var(--line);padding-top:16px;font-size:14.5px}
+.qa div{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:12px}
+.qa dt{color:var(--amber);font-weight:500}
+.qa dd{margin:0;color:var(--ink2)}
+.seg28{display:flex;gap:2px;height:28px}
+.seg28 i{display:flex;align-items:center;padding:0 8px;font:600 13.5px var(--sans);font-style:normal;white-space:nowrap;color:#1a120a;border-radius:4px;cursor:help;overflow:hidden}
+.rng .rt{position:relative;height:16px;background:#1f1a17;border-radius:3px}
+.rng .rt::after{content:"";position:absolute;left:85%;top:-5px;bottom:-5px;border-left:2px solid var(--ink)}
+.rng .rt i{position:absolute;top:0;bottom:0;cursor:help}
+.rng .fork{background:rgba(217,68,42,.28);box-shadow:inset 0 0 0 1.5px var(--c-est);border-radius:3px}
+.rng .arr{background:var(--c-est);clip-path:polygon(0 22%,calc(100% - 14px) 22%,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,calc(100% - 14px) 78%,0 78%)}
+.axis{position:relative;height:22px;margin-top:6px;font-size:13px;color:var(--mute)}
+.axis span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}
+.strip{position:relative;height:130px;margin-top:4px}
+.strip .ln{position:absolute;left:0;right:0;height:1px;background:var(--line2)}
+.strip .mk{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--panel);cursor:help;transition:transform .2s}
+.strip .mk:hover,.strip .mk:focus{transform:scale(1.3)}
+.strip .lb{position:absolute;font-size:13px;font-weight:600;transform:translateX(-50%);white-space:nowrap}
+.strip .gap{position:absolute;height:2px;background:repeating-linear-gradient(90deg,var(--ink2) 0 4px,transparent 4px 7px)}
+
+/* décrypteur */
+.lect{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px;margin-bottom:22px}
+.lect>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px;font-size:15.5px;color:var(--ink2)}
+.lb2{display:inline-block;font:500 13px var(--mono);color:var(--amber);margin-bottom:8px}
+.lect h3{margin-bottom:8px;color:var(--ink)}
+.lect b{color:var(--ink)}
+.lect .ex{border-color:rgba(217,68,42,.5);background:linear-gradient(135deg,rgba(217,68,42,.1),var(--panel))}
+.term{background:#100d0b;border:1px solid var(--line2);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #000,0 40px 90px -50px rgba(226,105,42,.5)}
+.term-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;border-bottom:1px solid var(--line);font:500 13px var(--mono);color:var(--mute);flex-wrap:wrap}
+.term-hd b{color:var(--amber);font-weight:500}
+.dot3{display:flex;gap:6px}.dot3 i{width:10px;height:10px;border-radius:50%;background:var(--line2)}.dot3 i:first-child{background:var(--c-est)}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--bg2);scrollbar-width:thin;scrollbar-color:#3d3631 transparent}
+.tabs button{flex:none;min-height:52px;padding:12px 18px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink2);font:500 15px var(--sans);cursor:pointer;display:flex;align-items:center;gap:10px;transition:color .2s,background .2s}
+.tabs button span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line2);font:600 13px var(--sans)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--amber);background:#100d0b}
+.tabs button[aria-selected=true] span{border-color:var(--c-off);color:var(--amber)}
+.tp{padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.tp[hidden]{display:none}
+.tp.in>*{animation:up .7s var(--ease) both}.tp.in>*+*{animation-delay:.12s}
+.vd{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:18px;font-size:15px;color:var(--ink2);align-self:start}
+.vd p:last-child{margin-bottom:0}
+.vd b{color:var(--ink)}
+.stamps{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.stamp{display:inline-flex;align-items:center;gap:8px;border:2px solid;padding:4px 12px;border-radius:4px;font:700 14.5px var(--sans);transform:rotate(-1.5deg)}
+.stamp.ko{color:#ff9a80;border-color:var(--c-est)}
+.stamp.ok{color:var(--amber);border-color:var(--c-off);transform:rotate(1deg)}
+.tp.in .stamp{animation:stampin .5s cubic-bezier(.3,1.6,.5,1) .5s both}
+@keyframes stampin{from{opacity:0;transform:scale(1.8) rotate(-8deg)}}
+.vs{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin:14px 0 22px}
+.vs>div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px}
+.vs b{display:block;font:600 28px/1.15 var(--sans)}
+.vs small{display:block;font-size:13px;color:var(--mute)}
+.vs .arrow{font-size:22px;color:var(--mute)}
+.eq{font:500 15px/1.7 var(--mono);color:var(--ink2);margin:18px 0 0}
+.eq s{text-decoration-color:var(--c-est);text-decoration-thickness:2px}
+.eq .k{color:#ff9a80}
+.dbl .sg.je,.dbl .sg .inc{box-shadow:0 0 0 2px var(--ink);z-index:1}
+.dbl .sg .inc{background:repeating-linear-gradient(135deg,rgba(217,68,42,.85) 0 2.5px,rgba(20,14,10,.35) 2.5px 6px)}
+.dblnote{display:none;font-size:14.5px;color:#ff9a80;margin-top:10px}
+.dbl .dblnote{display:block}
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.cal .d{text-align:center;font:500 13px var(--mono);color:var(--mute);padding:6px 0;border-bottom:1px solid var(--line)}
+.cal .d.we{color:var(--amber)}
+.cal .lb{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;font-size:14.5px;margin-top:14px;color:var(--ink2)}
+.cal .lb b{color:var(--ink);white-space:nowrap}
+.cal .sp{height:26px;border-radius:4px;background:var(--c);cursor:help;transform-origin:left;transition:transform 1s var(--ease)}
+.tp:not(.in) .cal .sp{transform:scaleX(0)}
+.cal .sp.est{background:rgba(217,68,42,.28);box-shadow:inset 0 0 0 1.5px var(--c-est)}
+.cal .sp.pre{background:repeating-linear-gradient(135deg,var(--c-off) 0 2.5px,#2a241f 2.5px 6px);margin-left:50%}
+.sum{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.dots{display:flex;flex-wrap:wrap;gap:3px;max-width:260px;margin-top:8px}
+.dots i{width:11px;height:11px;border-radius:2px;background:var(--c)}
+.tp.in .dots i{animation:up .4s backwards;animation-delay:calc(var(--k)*12ms + .3s)}
+.dotw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px;font-size:14.5px;color:var(--ink2)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:18px}
+.week div{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 4px;text-align:center;font-size:13px;color:var(--mute)}
+.week b{display:block;font:600 22px var(--sans);color:var(--ink2)}
+.week .a{border-color:var(--c-off);background:rgba(207,141,37,.14)}
+.week .x{border-color:var(--c-est);background:rgba(217,68,42,.14)}
+.week em{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 6px);white-space:nowrap;font:500 13px var(--sans);font-style:normal;color:var(--ink2)}
+.alert{display:flex;gap:12px;align-items:flex-start;margin-top:44px;font-size:14.5px;color:var(--ink2)}
+.alert svg{flex:none;width:22px;height:22px;margin-top:2px}
+
+/* chapitre 5 */
+.eco{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"a b c" "m m m" "d e f";gap:64px 20px;margin-top:10px}
+.eco svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.node{position:relative;z-index:1;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:14.5px;color:var(--ink2);transition:border-color .3s}
+.node:hover{border-color:var(--c-off)}
+.node h4{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:600 16px var(--sans);color:var(--ink)}
+.node h4 svg{width:22px;height:22px;flex:none;stroke:var(--amber);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.node p{margin:0 0 8px}
+.ctr{grid-area:m;justify-self:center;width:min(380px,100%);text-align:center;background:radial-gradient(circle at 50% 0,rgba(226,105,42,.3),var(--panel) 70%);border-color:rgba(207,141,37,.55);padding:18px 22px}
+.ctr b{display:block;font:700 20px/1.2 var(--serif);color:var(--ink);margin-bottom:4px}
+.flow{stroke:var(--c-off);stroke-width:1.5;fill:none;stroke-dasharray:3 7;opacity:.7;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.c5{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:56px}
+.defs{display:grid;gap:10px;margin:16px 0}
+.defs div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:14.5px;color:var(--ink2)}
+.defs b{color:var(--ink)}
+.exb{border:1px solid rgba(217,68,42,.5);background:linear-gradient(135deg,rgba(217,68,42,.1),var(--panel));border-radius:10px;padding:16px 18px;font-size:15px;color:var(--ink2);margin-top:14px}
+.exb b{color:var(--ink)}
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gauge{text-align:center}
+.gw{position:relative;max-width:220px;margin:0 auto}
+.gauge svg{width:100%;display:block}
+.gauge .gn{position:absolute;left:0;right:0;bottom:8%;font:600 clamp(24px,2.6vw,32px)/1 var(--sans)}
+.gauge p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
+.gt{fill:none;stroke:#2b2521;stroke-width:16}
+.gv{fill:none;stroke:var(--c-off);stroke-width:16;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--ease) .3s}
+.gv2{fill:none;stroke:var(--c-off);stroke-width:16;stroke-opacity:.45}
+.in .gv{stroke-dashoffset:0}
+.ladder{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;margin:30px 0 26px}
+.ladder span{position:relative;text-align:center;font:600 13.5px/30px var(--sans);background:#241f1b;color:var(--mute)}
+.ladder span:first-child{border-radius:4px 0 0 4px}.ladder span:last-child{border-radius:0 4px 4px 0}
+.ladder .me{background:var(--c-off);color:#1a120a}
+.ladder .prev{background:var(--c-dim);color:var(--ink)}
+.ladder em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:500 13px/1.3 var(--sans);font-style:normal;color:var(--ink2);white-space:nowrap;padding-bottom:4px}
+.ladder .me em{bottom:auto;top:100%;padding:4px 0 0;color:var(--amber)}
+
+/* sources */
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;white-space:nowrap}
+td{color:var(--ink2)}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+td b{color:var(--ink)}
+details.reg{margin-top:34px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+details.reg summary{cursor:pointer;padding:16px 20px;font:600 17px var(--sans);list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px}
+details.reg summary::-webkit-details-marker{display:none}
+details.reg summary::after{content:"+";font-size:22px;color:var(--amber)}
+details.reg[open] summary::after{content:"−"}
+details.reg .in2{padding:0 20px 20px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+footer.site{padding:44px max(5vw,16px) 60px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer.site .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+footer.site h2{font:700 18px var(--serif);color:var(--ink);margin:0 0 12px}
+footer.site ul{margin:0;padding-left:18px}
+footer.site li{margin-bottom:5px}
+
+#tip{position:fixed;z-index:70;max-width:290px;background:#1f1a16;border:1px solid var(--c-off);border-radius:6px;padding:9px 12px;font-size:14px;line-height:1.45;color:var(--ink);white-space:pre-line;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#chrono{position:fixed;right:18px;bottom:18px;z-index:65;display:flex;align-items:center;gap:6px;background:rgba(20,16,13,.94);border:1px solid var(--c-off);border-radius:12px;padding:8px 8px 8px 16px;box-shadow:0 16px 40px rgba(0,0,0,.6);backdrop-filter:blur(8px)}
+#chrono[hidden]{display:none}
+#cv{font:600 28px/1 var(--mono);min-width:3.2em;color:var(--ink)}
+#chrono.warn #cv{color:var(--amber)}#chrono.over #cv{color:#ff9a80}
+#chrono button{min-width:44px;min-height:44px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:8px;font:500 14px var(--sans);cursor:pointer;padding:0 10px}
+
+@media(max-width:1100px){.trgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+  .hgrid,.ch,.c1,.tp,.c5,.lect,footer.site .cols{grid-template-columns:minmax(0,1fr)}
+  .grid2,.levels,.quotes{grid-template-columns:minmax(0,1fr)}
+  .top nav{margin-left:0;width:100%}
+  .ptilt{width:min(190px,50vw)}
+  .eco{grid-template-columns:minmax(0,1fr);grid-template-areas:"m" "a" "b" "c" "d" "e" "f";gap:12px}
+  .eco svg.lines{display:none}
+  .trgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .hero{min-height:auto}
+  .tri{grid-template-columns:minmax(0,1fr)}
+  .f3{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+  .f3 .lv,.f3 .mt{grid-column:1/-1;justify-self:start}
+  .f3 .v{margin:0;font-size:34px}
+  .qa div,.meta li{grid-template-columns:minmax(0,1fr);gap:0}
+  .dotw{grid-template-columns:minmax(0,1fr)}
+  .fig{min-height:320px}
+  .film{flex:0 0 min(230px,70vw)}
+  .week em{font-size:12.5px}
+  table{font-size:13.5px}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}
+  .stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-weight:400}
+  .stack td:empty{display:none}
+  .trib b{font-size:16px}.trib .dn{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}html.js [data-rv],html.js .stg>*{opacity:1!important;transform:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#c1">
+    <svg class="emb" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#cf8d25" stroke-width="1.5"/><path d="M7 27a13 13 0 0 1 26 0z" fill="#e2692a"/><path d="M5 27h30" stroke="#cf8d25" stroke-width="1.5"/><path d="M20 8.5v3M11 12l2 2M29 12l-2 2" stroke="#cf8d25" stroke-width="1.5" stroke-linecap="round"/><path d="M20 21c-2.6-2.8-5.6-3.6-9-3 2.6.8 4.4 2.2 5.6 4.4 1.2-.4 2.4-.6 3.4-.4 1-.2 2.2 0 3.4.4 1.2-2.2 3-3.6 5.6-4.4-3.4-.6-6.4.2-9 3z" fill="#efe7d8"/></svg>
+    <span>Moisson sur le box-office</span>
+  </a>
+  <nav aria-label="Chapitres">
+    <a href="#c1"><kbd>1</kbd>Accroche</a>
+    <a href="#saga">Saga</a>
+    <a href="#c2"><kbd>2</kbd>Chronologie</a>
+    <a href="#c3"><kbd>3</kbd>Chiffres</a>
+    <a href="#c4"><kbd>4</kbd>Contradictions</a>
+    <a href="#c5"><kbd>5</kbd>Réception</a>
+    <a href="#sources">Sources</a>
+  </nav>
+  <button class="cbtn" id="chronoBtn" type="button" aria-controls="chrono"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Chrono 5 min</button>
+</header>
+
+<main>
+<!-- ========== CHAPITRE 1 : HÉROS ========== -->
+<section id="c1" class="hero" aria-label="Chapitre 1, accroche">
+  <svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0d0b0a"/><stop offset=".36" stop-color="#1b0e0b"/><stop offset=".56" stop-color="#561c10"/><stop offset=".7" stop-color="#ad411b"/><stop offset=".8" stop-color="#e5872e"/><stop offset="1" stop-color="#f2b552"/>
+      </linearGradient>
+      <radialGradient id="halo"><stop offset="0" stop-color="#ffd27e" stop-opacity=".6"/><stop offset=".45" stop-color="#e2692a" stop-opacity=".2"/><stop offset="1" stop-color="#e2692a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="sun" cx=".5" cy=".4" r=".62"><stop offset="0" stop-color="#fff2cc"/><stop offset=".5" stop-color="#f7c062"/><stop offset="1" stop-color="#e2692a"/></radialGradient>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#sky)"/>
+    <g class="sunrise">
+      <circle cx="800" cy="800" r="620" fill="url(#halo)"/>
+      <g transform="translate(800 800)"><g id="rays" fill="#f7c062" opacity=".08"><animateTransform attributeName="transform" type="rotate" values="-7;7;-7" dur="40s" repeatCount="indefinite"/></g></g>
+      <circle cx="800" cy="800" r="190" fill="url(#sun)"/>
+    </g>
+    <path d="M0 770C180 735 330 760 520 738S860 712 1040 752 1380 716 1600 742V1000H0Z" fill="#4a1a10" opacity=".93"/>
+    <path d="M0 825C220 795 420 818 640 800S1010 812 1250 794 1490 815 1600 806V1000H0Z" fill="#26100b"/>
+    <g id="forest" fill="#120a08"></g>
+    <rect y="884" width="1600" height="116" fill="#0d0b0a"/>
+    <g fill="#1a0d0a">
+      <g class="fly"><g transform="translate(760 680) scale(1.5)"><path class="flap" d="M-50-6C-36-22-14-24 0 2 14-24 36-22 50-6 34-14 16-12 3 8 2 11-2 11-3 8-16-12-34-14-50-6Z"/></g></g>
+      <g class="fly f2"><g transform="translate(900 640) scale(.75)"><path class="flap" d="M-50-6C-36-22-14-24 0 2 14-24 36-22 50-6 34-14 16-12 3 8 2 11-2 11-3 8-16-12-34-14-50-6Z"/></g></g>
+    </g>
+  </svg>
+  <canvas id="embers" aria-hidden="true"></canvas>
+
+  <div class="hgrid">
+    <div class="hin">
+      <p class="kick" style="--i:0">Webdocumentaire · R304 Culture numérique · R308 Écriture multimédia · Sujet 11</p>
+      <h1 style="--i:1"><span class="t1">Moisson sur le box-office</span><span class="t2">Ce que révèle vraiment le démarrage de <i>Sunrise on the Reaping</i></span></h1>
+      <p class="chapo" style="--i:2">Derrière l’annonce d’un triomphe, les chiffres du sixième film <i>Hunger Games</i> changent selon la source, le périmètre et l’heure de publication. Ce webdocumentaire interroge la fabrique des chiffres du box-office et des scores critiques.</p>
+      <ul class="chips" style="--i:3">
+        <li><b>Angle</b> synthèse et infographie, complétées par la citation</li>
+        <li><b>Lectures R304</b> information / désinformation · transmédia · participation et fan studies</li>
+      </ul>
+    </div>
+    <div class="pwrap">
+      <div class="pfloat"><div class="ptilt" id="ptilt"><img src="images/affiches/2026-sunrise.jpg" alt="Affiche de The Hunger Games: Sunrise on the Reaping" onerror="this.closest('.pwrap').style.display='none'"></div></div>
+      <p class="pcap">Affiche officielle · Lionsgate, 2026</p>
+    </div>
+  </div>
+
+  <div class="three">
+    <h2>Un même week-end d’ouverture, trois totaux en circulation</h2>
+    <div class="tri">
+      <div class="f3" style="--i:0"><span class="lv lv-est">Estimation</span><span class="v"><span class="cu" data-to="120">0</span><small>M$</small></span><p>Annoncé dimanche, avant que la recette du jour soit encaissée.</p><p class="mt">Box Office Pro · 22/11/2026</p></div>
+      <div class="f3" style="--i:1"><span class="lv lv-tie">Presse ou tiers · agrégateur</span><span class="v"><span class="cu" data-to="119.3">0</span><small>M$</small></span><p>Chiffre constaté : 119&nbsp;318&nbsp;775&nbsp;$ sur 4&nbsp;018 salles.</p><p class="mt">The Numbers · relevé le 03/12/2026</p></div>
+      <div class="f3 err" style="--i:2"><span class="lv lv-err">Erreur de calcul</span><span class="v"><span class="cu" data-to="141">0</span><small>M$</small></span><p>Jeudi + vendredi + samedi + dimanche : avant-premières comptées deux fois.</p><p class="mt">Démonté au chapitre 4</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CHAPITRE 1 : SUITE ========== -->
+<section class="band" aria-labelledby="h1b">
+  <div class="wrap">
+    <header class="ch">
+      <div data-rv><p class="chn"><b>1</b>Chapitre 1 sur 5</p><h2 class="t" id="h1b">Accroche : un démarrage explosif à la loupe</h2></div>
+      <ul class="meta" data-rv style="--d:1"><li><b>Angle</b><span>Synthèse et citation</span></li><li><b>Rôle</b><span>Poser la problématique et les trois questions réflexes face à un chiffre.</span></li></ul>
+    </header>
+    <div class="c1">
+      <div class="card rv" data-rv>
+        <p class="lead" style="margin:0"><i>The Hunger Games: Sunrise on the Reaping</i>, sixième film de la saga et préquelle réalisée par Francis Lawrence pour Lionsgate, sort le <b>20/11/2026</b> en Amérique du Nord. Son ouverture atteint presque le triple de celle du film précédent.</p>
+        <div class="big"><span class="cu" data-to="2.7" data-pre="×">×0</span> <small>119,3 ÷ 44,6</small></div>
+        <div class="bars" style="--max:130">
+          <div class="row me"><div class="hd"><span>Sunrise on the Reaping (2026)</span><b>119,3&nbsp;M$</b></div><div class="trk"><i class="c-sr" style="--v:119.3" data-tip="119,3 M$ · The Numbers&#10;Presse ou tiers (agrégateur) · relevé le 03/12/2026" tabindex="0"></i></div></div>
+          <div class="row"><div class="hd"><span>Film précédent de la saga (2023)</span><b>44,6&nbsp;M$</b></div><div class="trk"><i class="c-dim" style="--v:44.6" data-tip="44,6 M$ · ouverture du film précédent&#10;Fiche Sujet 11" tabindex="0"></i></div></div>
+        </div>
+        <p class="note">Pourtant, derrière l’annonce d’un triomphe commercial, les chiffres repris par la presse et les bases de données <b>varient selon la date de relevé, le périmètre géographique et le statut de la donnée</b>.</p>
+      </div>
+      <div style="display:grid;gap:16px">
+        <div class="rule" data-rv style="--d:1">
+          <p class="tag">Règle méthodologique · Fiche Sujet 11</p>
+          <ol><li>Qui l’affirme&nbsp;?</li><li>Sur quel périmètre, à quelle date&nbsp;?</li><li>Est-ce confirmé ailleurs&nbsp;?</li></ol>
+        </div>
+        <div class="card" data-rv style="--d:2;gap:12px">
+          <h3>Cartouche d’identité</h3>
+          <dl class="idgrid">
+            <dt>Statut</dt><dd>6ᵉ film de la saga, préquelle</dd>
+            <dt>Réalisation</dt><dd>Francis Lawrence · Lionsgate</dd>
+            <dt>Sortie</dt><dd>20/11/2026, Amérique du Nord</dd>
+            <dt>Budget</dt><dd><span class="n">185&nbsp;M$</span>, hors marketing <span class="lv lv-tie">Tiers</span></dd>
+            <dt>En face</dt><dd><i>GTA VI</i>, même semaine</dd>
+            <dt>Relevé</dt><dd>Données au 03/12/2026</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <div class="quotes">
+      <blockquote class="qc" data-rv style="margin:0">
+        <p>Plusieurs critiques saluent un rythme plus serré que la précédente préquelle ; d’autres se montrent très durs.</p>
+        <footer><span class="lv lv-tie">Presse</span>Propos rapportés · Fiction Horizon, CinemaBlend</footer>
+      </blockquote>
+      <blockquote class="qc" data-rv style="margin:0;--d:1">
+        <p>L’AP s’est d’abord demandé si <i>GTA VI</i> ferait du tort au film, avant de présenter ce démarrage comme la réponse du marché, porté par le public jeune, comme pour <i>Obsession</i>.</p>
+        <footer><span class="lv lv-tie">Presse</span>Propos rapportés · Associated Press</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTEXTE : SAGA ========== -->
+<section id="saga" class="band alt" data-mode="rel" aria-labelledby="hsaga">
+  <div class="wrap">
+    <header class="ch">
+      <div data-rv><p class="chn">Contexte · la franchise</p><h2 class="t" id="hsaga">Six films, quatorze ans de Moisson</h2></div>
+      <ul class="meta" data-rv style="--d:1"><li><b>Angle</b><span>Infographie</span></li><li><b>Rôle</b><span>Situer le film dans la saga : c’est ce qui donne sens au « presque triple » et au classement du chapitre 4.</span></li></ul>
+    </header>
+    <div class="sgctl" role="group" aria-label="Ordre de la frise">
+      <button class="btn sgbtn" data-m="rel" aria-pressed="true">Ordre de sortie</button>
+      <button class="btn sgbtn" data-m="story" aria-pressed="false">Ordre de l’histoire de Panem</button>
+    </div>
+    <div class="sagalist stg" id="sagaList"></div>
+    <p class="src">Dates de sortie en Amérique du Nord : Wikipédia (hors fiche), et 20/11/2026 pour <i>Sunrise</i> selon Moviefone et The Numbers. Ouvertures : Koimoi et The Numbers via la fiche Sujet 11 ; celle de <i>La Révolte, partie 2</i> n’y figure pas.</p>
+
+    <h3 style="margin-top:56px;font:700 clamp(22px,2.4vw,30px)/1.15 var(--serif)" data-rv>Les visages de la 50ᵉ Moisson</h3>
+    <p class="lead" data-rv style="margin-top:8px">Haymitch Abernathy, futur mentor de Katniss, est moissonné pour la deuxième Expiation. Passez sur une fiche pour révéler l’interprète en couleur.</p>
+    <div class="trgrid stg" id="trGrid"></div>
+    <p class="src">Rôles : distribution annoncée par Lionsgate (contexte, hors fiche chiffrée). Photos des interprètes : Wikimedia Commons, licences libres, auteurs en pied de page.</p>
+  </div>
+</section>
+
+<!-- ========== CHAPITRE 2 ========== -->
+<section id="c2" class="band" aria-labelledby="h2c">
+  <div class="wrap">
+    <header class="ch">
+      <div data-rv><p class="chn"><b>2</b>Chapitre 2 sur 5</p><h2 class="t" id="h2c">Chronologie d’un lancement sous tension</h2></div>
+      <ul class="meta" data-rv style="--d:1"><li><b>Angle</b><span>Synthèse chronologique</span></li><li><b>Rôle</b><span>Restituer l’enchaînement daté du 17/11 au 26/11/2026, chaque chiffre avec sa source.</span></li></ul>
+    </header>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--c-dim)"></span>Recette du jour, Amérique du Nord</li>
+      <li><span class="sw hatch"></span>dont avant-premières du jeudi 19/11</li>
+      <li><span class="sw ln" style="background:var(--c-off)"></span>Cumul Amérique du Nord</li>
+      <li><span class="sw dash"></span>Estimation ou projection</li>
+    </ul>
+    <div class="fig rv" id="figTime"><svg id="chTime" role="img" aria-label="Recettes quotidiennes et cumul en Amérique du Nord du 17 au 29 novembre 2026, avec les six jalons de la chronologie"></svg></div>
+    <p class="note" style="margin-top:14px"><span class="ded">Lecture déduite</span>Le cumul de <b>148,1&nbsp;M$</b>, publié vers le 26/11, ne peut pas inclure mercredi et jeudi : 119,3 + 15 + 11,6 = 145,9&nbsp;M$ ne laisserait que 2,2&nbsp;M$ pour lundi et mardi. Il s’arrête vraisemblablement au mardi 24/11, d’où 148,1 + 85 = <b>233&nbsp;M$</b>. La date de publication n’est pas la date couverte.</p>
+    <div class="stg" id="frise" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:24px"></div>
+  </div>
+</section>
+
+<!-- ========== CHAPITRE 3 ========== -->
+<section id="c3" class="band alt" aria-labelledby="h3c">
+  <div class="wrap">
+    <header class="ch">
+      <div data-rv><p class="chn"><b>3</b>Chapitre 3 sur 5</p><h2 class="t" id="h3c">Les chiffres clés et leur statut</h2></div>
+      <ul class="meta" data-rv style="--d:1"><li><b>Angle</b><span>Infographie</span></li><li><b>Rôle</b><span>Classer budget, recettes et notes selon les trois niveaux de la fiche.</span></li></ul>
+    </header>
+    <div class="levels">
+      <div data-rv><span class="lv lv-off">Officiel</span><p>Affirmé par l’éditeur, le studio ou la plateforme.</p></div>
+      <div data-rv style="--d:1"><span class="lv lv-tie">Presse ou tiers</span><p>Repris par un média ou une base de données : à recouper.</p></div>
+      <div data-rv style="--d:2"><span class="lv lv-est">Estimation</span><p>Calcul d’un cabinet ou d’un média, non confirmé par l’éditeur.</p></div>
+    </div>
+    <p class="note" data-rv><b>Constat :</b> aucun chiffre de recettes de la fiche n’atteint le niveau « Officiel ». Aucun n’est confirmé par Lionsgate ; même les 119,3&nbsp;M$ constatés viennent d’un agrégateur.</p>
+
+    <div class="grid2">
+      <article class="card rv" data-rv>
+        <h3>Ouverture : estimée, puis constatée</h3>
+        <p class="sub">Amérique du Nord, du vendredi 20 au dimanche 22/11</p>
+        <div class="bars" style="--max:130">
+          <div class="row me"><div class="hd"><span>Constaté · The Numbers</span><b>119,3&nbsp;M$</b></div><div class="trk"><i class="c-tie" style="--v:119.3" data-tip="119 318 775 $ · The Numbers&#10;Presse ou tiers (agrégateur) · 4 018 salles" tabindex="0"></i></div></div>
+          <div class="row"><div class="hd"><span>Estimé · Box Office Pro, 22/11</span><b>120&nbsp;M$</b></div><div class="trk"><i class="est" style="--v:120" data-tip="120 M$ · Box Office Pro&#10;Estimation du dimanche 22/11" tabindex="0"></i></div></div>
+          <div class="row"><div class="hd"><span>Film précédent (2023)</span><b>44,6&nbsp;M$</b></div><div class="trk"><i class="c-dim" style="--v:44.6" data-tip="44,6 M$ · fiche Sujet 11" tabindex="0"></i></div></div>
+        </div>
+        <dl class="qa">
+          <div><dt>Qui ?</dt><dd>Box Office Pro (estimation), puis The Numbers (agrégateur).</dd></div>
+          <div><dt>Périmètre, date</dt><dd>Amérique du Nord, 3 jours, 4&nbsp;018 salles. Estimation le 22/11, constat ensuite.</dd></div>
+          <div><dt>Confirmé ?</dt><dd>Oui : 119,3&nbsp;M$ repris par Koimoi (24/11) et la presse citée sur Wikipédia.</dd></div>
+        </dl>
+      </article>
+
+      <article class="card rv" data-rv style="--d:1">
+        <h3>International, monde, IMAX et budget</h3>
+        <p class="sub">Week-end d’ouverture</p>
+        <div>
+          <div class="row"><div class="hd"><span>Part de l’IMAX dans les 225&nbsp;M$ monde</span><b>11,7&nbsp;%</b></div></div>
+          <div class="seg28" role="img" aria-label="IMAX 26,4 millions de dollars, soit 11,7 % de 225 millions">
+            <i style="width:11.7%;background:var(--c-off)" class="fl" data-tip="IMAX : 26,4 M$ (11,7 %)&#10;Box Office Pro, 22/11 · estimation" tabindex="0"><span data-f="26,4" data-s="">26,4</span></i>
+            <i style="flex:1;background:var(--c-dim);color:var(--ink)" data-tip="Autres formats : 198,6 M$ (225 − 26,4)" tabindex="0">198,6&nbsp;M$</i>
+          </div>
+        </div>
+        <div class="bars" data-thr style="--max:250;--thr:185">
+          <div class="row"><div class="hd"><span>Budget annoncé, hors marketing</span><b>185&nbsp;M$</b></div><div class="trk"><i class="c-dim" style="--v:185" data-tip="185 M$ · Moviefone, The Numbers&#10;Niveau tiers" tabindex="0"></i></div></div>
+          <div class="row me"><div class="hd"><span>Recettes monde du week-end</span><b>224,3&nbsp;M$</b></div><div class="trk"><i class="c-tie" style="--v:224.3" data-tip="224,3 M$ · Koimoi, 24/11&#10;AdN 3 jours + international 5 jours" tabindex="0"></i></div></div>
+        </div>
+        <p class="note">Trait blanc : niveau du budget. 121&nbsp;% du budget en un week-end, mais <b>en recette brute</b>, partagée avec les exploitants.</p>
+        <dl class="qa">
+          <div><dt>Qui ?</dt><dd>Box Office Pro (IMAX, 225&nbsp;M$) ; Koimoi (224,3&nbsp;M$) ; Moviefone et The Numbers (budget).</dd></div>
+          <div><dt>Périmètre, date</dt><dd>« Monde » = 3 jours en Amérique du Nord + international : périmètres variables (chapitre 4).</dd></div>
+          <div><dt>Confirmé ?</dt><dd>IMAX : une seule source. Budget : deux sources de niveau tiers.</dd></div>
+        </dl>
+      </article>
+
+      <article class="card rv" data-rv>
+        <h3>Thanksgiving : deux projections qui se touchent</h3>
+        <p class="sub">Amérique du Nord, 5 jours du mercredi 25 au dimanche 29/11</p>
+        <div class="rng bars">
+          <div class="row"><div class="hd"><span>Relevé mercredi + jeudi</span><b>26,6&nbsp;M$</b></div>
+            <div class="rt"><i style="left:0;width:15%;background:var(--c-tie);border-radius:3px 0 0 3px" data-tip="Mercredi 25/11 : 15 M$&#10;Malay Mail · presse" tabindex="0"></i><i style="left:calc(15% + 2px);width:calc(11.6% - 2px);background:var(--c-tie);border-radius:0 3px 3px 0" data-tip="Jeudi 26/11 : 11,6 M$&#10;TheWrap · presse" tabindex="0"></i></div></div>
+          <div class="row"><div class="hd"><span>Prévision Box Office Pro</span><b>70 à 85&nbsp;M$</b></div>
+            <div class="rt"><i class="fork" style="left:70%;width:15%" data-tip="Fourchette 70–85 M$&#10;Box Office Pro · estimation" tabindex="0"></i></div></div>
+          <div class="row"><div class="hd"><span>Projection Business Today</span><b>plus de 85&nbsp;M$</b></div>
+            <div class="rt"><i class="arr" style="left:85%;right:0" data-tip="Plus de 85 M$ sur 5 jours → 233 M$ de cumul&#10;Business Today · vers le 26/11" tabindex="0"></i></div></div>
+          <div class="axis" aria-hidden="true"><span style="left:0">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100&nbsp;M$</span></div>
+        </div>
+        <p class="note">La borne haute de l’un (85&nbsp;M$, trait blanc) est la borne basse de l’autre. Pour la dépasser, il fallait plus de <b>58,4&nbsp;M$</b> du vendredi au dimanche.</p>
+        <dl class="qa">
+          <div><dt>Qui ?</dt><dd>Box Office Pro (fourchette) ; Business Today (projection, cumul de 233&nbsp;M$).</dd></div>
+          <div><dt>Périmètre, date</dt><dd>5 jours en Amérique du Nord, autour du 26/11/2026.</dd></div>
+          <div><dt>Confirmé ?</dt><dd>Non : aucun chiffre constaté de ce week-end dans la fiche au 03/12.</dd></div>
+        </dl>
+      </article>
+
+      <article class="card rv" data-rv style="--d:1">
+        <h3>Notes critiques et public : un écart qui dure</h3>
+        <p class="sub">Rotten Tomatoes, en % · chaque point est un relevé daté</p>
+        <ul class="legend" style="margin:0"><li><span class="sw" style="background:var(--c-off);border-radius:50%"></span>Critiques</li><li><span class="sw" style="background:var(--c-tie);border-radius:50%"></span>Public</li></ul>
+        <div class="strip" id="strip" role="img" aria-label="Critiques entre 67 et 76 %, public entre 94 et 95 %"></div>
+        <div class="row"><div class="hd"><span>CinemaScore <span class="lv lv-off" style="margin-left:6px">Tiers / officiel</span></span><b>A- contre B+</b></div></div>
+        <dl class="qa">
+          <div><dt>Qui ?</dt><dd>World of Reel, FandomWire, kino.de, Pixel Twelve (critique) ; Box Office Pro, kino.de (public).</dd></div>
+          <div><dt>Périmètre, date</dt><dd>De 70&nbsp;% le 17/11 à 67&nbsp;% sur 167 avis au 03/12. Metacritic : 56 le 17/11.</dd></div>
+          <div><dt>Confirmé ?</dt><dd>Public : oui, 94 ou 95&nbsp;% selon la source. Critique : varie selon la date.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CHAPITRE 4 ========== -->
+<section id="c4" class="band" aria-labelledby="h4c">
+  <div class="wrap">
+    <header class="ch">
+      <div data-rv><p class="chn"><b>4</b>Chapitre 4 sur 5</p><h2 class="t" id="h4c">Sous le capot des chiffres : les contradictions</h2></div>
+      <ul class="meta" data-rv style="--d:1"><li><b>Angle</b><span>Infographie et synthèse</span></li><li><b>Lecture R304</b><span>Information / désinformation : démonter cinq incohérences de périmètre, d’addition et de date.</span></li></ul>
+    </header>
+    <div class="lect">
+      <div data-rv><span class="lb2">Lecture R304 · Information / désinformation</span><h3>Des sources reconnues qui semblent se contredire</h3><p style="margin:0">La confusion naît du mélange entre estimations provisoires, agrégations temporelles incompatibles et changements silencieux de périmètre. Ce n’est pas une désinformation volontaire mais une <b>mésinformation</b> : un chiffre exact dans son cadre devient faux une fois sorti de ce cadre.</p></div>
+      <div class="ex" data-rv style="--d:1"><span class="lb2">Exemple précis</span><p style="margin:0"><b>141&nbsp;M$</b> circulent quand on additionne les quatre jours, alors que les 21&nbsp;M$ du jeudi sont déjà dans les 56&nbsp;M$ du vendredi. Le bon total : <b>120&nbsp;M$</b> estimés, puis <b>119,3&nbsp;M$</b> constatés.</p></div>
+    </div>
+    <div class="term" data-rv>
+      <div class="term-hd"><span class="dot3"><i></i><i></i><i></i></span><span><b>Capitole</b> · décrypteur des données médiatiques</span><span>Base : fiche du 03/12/2026</span></div>
+      <div class="tabs" role="tablist" aria-label="Contradictions">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><span>1</span>Estimation et addition</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span>2</span>Périmètre mondial</button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span>3</span>Classement</button>
+        <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><span>4</span>Scores critiques</button>
+        <button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1"><span>5</span>Date de sortie</button>
+      </div>
+
+      <div class="tp rv" role="tabpanel" id="p1" aria-labelledby="t1">
+        <div id="eqbox">
+          <h3>Estimation contre constat, et le piège de l’addition</h3>
+          <div class="vs">
+            <div><small>Estimation · dim. 22/11</small><b>120&nbsp;M$</b><small>Box Office Pro</small></div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div><small>Constaté · ensuite</small><b>119,3&nbsp;M$</b><small>The Numbers</small></div>
+            <span class="lv lv-err">Repris sans distinction</span>
+          </div>
+          <div class="bars" style="--max:150">
+            <div class="row"><div class="hd"><span>Addition naïve des 4 jours</span><b style="color:#ff9a80">141&nbsp;M$ ✗</b></div>
+              <div class="stk">
+                <span class="sg je c-est" style="--v:21" data-tip="Jeudi 19/11 : 21 M$&#10;Avant-premières, déjà dans le vendredi" tabindex="0"><span data-f="jeu. 21" data-s="21">jeu. 21</span></span>
+                <span class="sg c-off" style="--v:56" data-tip="Vendredi 20/11 : 56 M$ (avant-premières incluses)" tabindex="0"><span data-f="ven. 56" data-s="56">ven. 56</span></span>
+                <span class="sg c-off" style="--v:36.3" data-tip="Samedi 21/11 : 36,3 M$" tabindex="0"><span data-f="sam. 36,3" data-s="36,3">sam. 36,3</span></span>
+                <span class="sg c-off" style="--v:27.7" data-tip="Dimanche 22/11 : 27,7 M$" tabindex="0"><span data-f="dim. 27,7" data-s="27,7">dim. 27,7</span></span>
+              </div></div>
+            <div class="row"><div class="hd"><span>Lecture correcte</span><b>120&nbsp;M$ ✓</b></div>
+              <div class="stk">
+                <span class="sg c-off r" style="--v:56" data-tip="Vendredi 20/11 : 56 M$&#10;dont 21 M$ d’avant-premières (zone hachurée)" tabindex="0"><span class="inc"></span><span data-f="ven. 56" data-s="56" style="position:relative">ven. 56</span></span>
+                <span class="sg c-off" style="--v:36.3" data-tip="Samedi 21/11 : 36,3 M$" tabindex="0"><span data-f="sam. 36,3" data-s="36,3">sam. 36,3</span></span>
+                <span class="sg c-off" style="--v:27.7" data-tip="Dimanche 22/11 : 27,7 M$" tabindex="0"><span data-f="dim. 27,7" data-s="27,7">dim. 27,7</span></span>
+              </div></div>
+          </div>
+          <div class="tl" aria-hidden="true"><span>0</span><span>150&nbsp;M$</span></div>
+          <p class="dblnote">Les 21&nbsp;M$ surlignés apparaissent deux fois dans la barre du haut : une fois seuls, une fois dans le vendredi.</p>
+          <p style="margin-top:16px"><button class="btn" id="dblBtn" aria-pressed="false">Surligner le double comptage</button></p>
+          <p class="eq">Naïf&nbsp;: <span class="k">21</span> + 56 + 36,3 + 27,7 = <s>141&nbsp;M$</s><br>Correct&nbsp;: 56 + 36,3 + 27,7 = 120&nbsp;M$</p>
+        </div>
+        <div class="vd">
+          <div class="stamps"><span class="stamp ko">✗ 141&nbsp;M$</span><span class="stamp ok">✓ 120 puis 119,3</span></div>
+          <p>Les 21&nbsp;M$ du jeudi sont des <b>avant-premières</b> que l’industrie range dans le vendredi : The Numbers les inclut dans les 55,6&nbsp;M$ de ce jour.</p>
+          <p>Et 56 + 36,3 + 27,7 tombe pile sur <b>120&nbsp;M$</b> : ce détail journalier ventile l’estimation du dimanche, pas les 119,3&nbsp;M$ constatés.</p>
+        </div>
+      </div>
+
+      <div class="tp rv" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <div>
+          <h3>Ce que couvre chaque morceau du « total mondial »</h3>
+          <div class="cal" style="margin-top:16px">
+            <span class="d">mer. 18</span><span class="d">jeu. 19</span><span class="d we">ven. 20</span><span class="d we">sam. 21</span><span class="d we">dim. 22</span>
+            <div class="lb"><span>Amérique du Nord · 3 jours</span><b>119,3&nbsp;M$</b></div>
+            <span class="sp pre" style="grid-column:2;--c:var(--c-off)" data-tip="Jeudi soir : avant-premières, comptées dans le vendredi" tabindex="0"></span>
+            <span class="sp" style="grid-column:3/6;--c:var(--c-tie)" data-tip="Amérique du Nord : 119,3 M$&#10;ven. 20 → dim. 22/11 · The Numbers" tabindex="0"></span>
+            <div class="lb"><span>International selon Koimoi · 5 jours, 67 marchés</span><b>105&nbsp;M$</b></div>
+            <span class="sp" style="grid-column:1/6;--c:var(--c-tie);transition-delay:.15s" data-tip="International : 105 M$&#10;5 jours, 67 marchés · Koimoi, 24/11" tabindex="0"></span>
+            <div class="lb"><span>International selon Box Office Pro · le week-end, 84 territoires</span><b>105&nbsp;M$</b></div>
+            <span class="sp est" style="grid-column:3/6;transition-delay:.3s" data-tip="International : 105 M$&#10;le week-end, 84 territoires&#10;Box Office Pro, 22/11 · estimation" tabindex="0"></span>
+          </div>
+          <div class="sum"><span>119,3 + 105 = <b>224,3&nbsp;M$</b> (Koimoi) · 120 + 105 = <b>225&nbsp;M$</b> (Box Office Pro)</span><span class="stamp ko">Total hétérogène</span></div>
+          <div class="dotw">
+            <div>67 marchés, Koimoi<div class="dots" id="d67" style="--c:var(--c-tie)" role="img" aria-label="67 marchés"></div></div>
+            <div>84 territoires, Box Office Pro<div class="dots" id="d84" style="--c:var(--c-est)" role="img" aria-label="84 territoires"></div></div>
+          </div>
+        </div>
+        <div class="vd">
+          <div class="stamps"><span class="stamp ko">✗ « Total mondial »</span></div>
+          <p>Additionner un week-end nord-américain de <b>3 jours</b> et un international de <b>5 jours</b> ne produit pas un total mondial comparable.</p>
+          <p>Les sources ne s’accordent pas non plus sur l’international : <b>67 marchés</b> pour Koimoi, <b>84 territoires</b> pour Box Office Pro, pour les mêmes 105&nbsp;M$.</p>
+        </div>
+      </div>
+
+      <div class="tp rv" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <div>
+          <h3>Meilleures ouvertures de la saga en Amérique du Nord</h3>
+          <p class="sub" style="color:var(--mute);font-size:14.5px">Trait blanc : 121,9&nbsp;M$, le seuil de la 3ᵉ place</p>
+          <div class="bars" data-thr style="--max:170;--thr:121.9;margin-top:16px">
+            <div class="row"><div class="hd"><span>1. L’Embrasement (2013)</span><b>158&nbsp;M$</b></div><div class="trk"><i class="c-dim" style="--v:158" data-tip="Catching Fire : 158 M$ · Koimoi" tabindex="0"></i></div></div>
+            <div class="row"><div class="hd"><span>2. Hunger Games (2012)</span><b>152,5&nbsp;M$</b></div><div class="trk"><i class="c-dim" style="--v:152.5" data-tip="The Hunger Games : 152,5 M$ · Koimoi" tabindex="0"></i></div></div>
+            <div class="row"><div class="hd"><span>3. La Révolte, partie 1 (2014)</span><b>121,9&nbsp;M$</b></div><div class="trk"><i class="c-dim" style="--v:121.9" data-tip="Mockingjay – Part 1 : 121,9 M$ · Koimoi" tabindex="0"></i></div></div>
+            <div class="row me"><div class="hd"><span>4. Sunrise on the Reaping (2026)</span><b>119,3&nbsp;M$</b></div><div class="trk"><i class="c-sr" style="--v:119.3" data-tip="Sunrise on the Reaping : 119,3 M$&#10;2,6 M$ sous la 3ᵉ place" tabindex="0"></i></div></div>
+          </div>
+          <p class="note" style="margin-top:18px">La Révolte, partie 2 et le film précédent (44,6&nbsp;M$) ont ouvert plus bas ; la fiche ne chiffre pas le premier.</p>
+        </div>
+        <div class="vd">
+          <div class="stamps"><span class="stamp ko">✗ Moviefone : 3ᵉ</span><span class="stamp ok">✓ Koimoi : 4ᵉ</span></div>
+          <p>Pour être 3ᵉ, il fallait dépasser <b>121,9&nbsp;M$</b>. Avec 119,3&nbsp;M$, seule la 4ᵉ place est cohérente ; <b>même l’estimation à 120&nbsp;M$ n’y suffit pas</b>.</p>
+          <p>D’autres articles parlent du 5ᵉ démarrage de 2026 ou du 2ᵉ d’une préquelle : l’ensemble de référence change à chaque fois.</p>
+        </div>
+      </div>
+
+      <div class="tp rv" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+        <div>
+          <h3>Score critique Rotten Tomatoes selon le nombre d’avis</h3>
+          <ul class="legend" style="margin-top:10px"><li><span class="sw ln" style="background:var(--c-off)"></span>Critiques (% d’avis positifs)</li><li><span class="sw" style="background:var(--c-tie);height:6px"></span>Public, 94–95&nbsp;%</li></ul>
+          <div class="fig" style="min-height:330px"><svg id="chRT" role="img" aria-label="Score critique : 70 % au lancement, 76 % sur 96 avis, 68 % sur 136 avis, 67 % sur 167 avis ; public 94 à 95 %"></svg></div>
+        </div>
+        <div class="vd">
+          <div class="stamps"><span class="stamp ko">✗ « Le » score</span><span class="stamp ok">✓ Score daté</span></div>
+          <p>La note passe de 70&nbsp;% au lancement à <b>76&nbsp;%</b> sur 96 avis (FandomWire), puis redescend à 68&nbsp;% sur 136 avis (kino.de) et <b>67&nbsp;%</b> sur 167 avis (Pixel Twelve).</p>
+          <p>Citer un pourcentage sans sa date de relevé ni le volume d’avis fausse la comparaison.</p>
+        </div>
+      </div>
+
+      <div class="tp rv" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+        <div>
+          <h3>Deux dates de sortie dans la même base</h3>
+          <div class="week" aria-label="Semaine du 16 au 22 novembre 2026">
+            <div>lun.<b>16</b></div><div>mar.<b>17</b></div><div class="x">mer.<b>18</b><em>Tableau de la saga</em></div><div>jeu.<b>19</b></div><div class="a">ven.<b>20</b><em>Fiche du film</em></div><div>sam.<b>21</b></div><div>dim.<b>22</b></div>
+          </div>
+          <p class="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22L12 2z" fill="none" stroke="#d9442a" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5" stroke="#efe7d8" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.2" fill="#efe7d8"/></svg><span>The Numbers affiche le <b>20/11/2026</b> sur la fiche du film et le <b>18/11/2026</b> dans son tableau de la saga.</span></p>
+        </div>
+        <div class="vd">
+          <div class="stamps"><span class="stamp ko">✗ Date unique</span></div>
+          <p>Deux explications possibles selon la fiche : une <b>erreur de saisie</b>, ou une <b>sortie anticipée dans certains pays</b>.</p>
+          <p><span class="ded">Hypothèse</span>Cinq jours d’international finissant le dimanche 22 commencent justement le mercredi 18/11 (onglet 2) : la seconde explication est cohérente, à vérifier.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CHAPITRE 5 ========== -->
+<section id="c5" class="band alt" aria-labelledby="h5c">
+  <div class="wrap">
+    <header class="ch">
+      <div data-rv><p class="chn"><b>5</b>Chapitre 5 sur 5</p><h2 class="t" id="h5c">Réception, <i>GTA VI</i> et écosystème médiatique</h2></div>
+      <ul class="meta" data-rv style="--d:1"><li><b>Angle</b><span>Citation et synthèse</span></li><li><b>Lectures R304</b><span>Transmédia / plurimédia ; participation et fan studies.</span></li></ul>
+    </header>
+
+    <div class="lect" style="margin-bottom:28px">
+      <div data-rv><span class="lb2">Lecture R304 · Transmédia / plurimédia</span><h3>Un même récit, une même mesure, plusieurs supports</h3><p style="margin:0">Le transmédia / plurimédia désigne le déploiement d’un univers ou d’une actualité sur plusieurs formats et supports, ce qui caractérise aussi la forme du webdocumentaire (<i>Matrix</i>, <i>Brut</i>). Le film et sa mesure économique circulent entre salles, agrégateurs, presse et l’actualité croisée de <i>GTA VI</i>.</p></div>
+      <div class="ex" data-rv style="--d:1"><span class="lb2">Exemple précis</span><p style="margin:0">La sortie de <i>GTA VI</i> la même semaine conduit l’AP à lire le box-office comme un duel entre deux médias : le démarrage du film devient « la réponse du marché ».</p></div>
+    </div>
+
+    <div class="eco" id="eco">
+      <svg class="lines" id="ecoL" aria-hidden="true"></svg>
+      <div class="node ctr"><b>Sunrise on the Reaping</b>Film de Francis Lawrence · Lionsgate · sortie le 20/11/2026</div>
+      <div class="node" style="grid-area:a"><h4><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="12" rx="2"/><path d="M7 21h10M12 17v4"/></svg>Salles et IMAX</h4><p>26,4&nbsp;M$ en IMAX dans le monde le week-end d’ouverture.</p><span class="lv lv-est">Box Office Pro · 22/11</span></div>
+      <div class="node" style="grid-area:b"><h4><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Bases et agrégateurs</h4><p>The Numbers, Rotten Tomatoes, Metacritic, CinemaScore transforment le film en scores.</p><span class="lv lv-tie">Tiers</span></div>
+      <div class="node" style="grid-area:c"><h4><svg viewBox="0 0 24 24"><path d="M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3"/></svg>Presse et agences</h4><p>Box Office Pro, Koimoi, AP, TheWrap, Variety, Deadline relaient et cadrent les chiffres.</p><span class="lv lv-tie">Presse</span></div>
+      <div class="node" style="grid-area:d"><h4><svg viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 4 4v3a3 3 0 0 1-5.4 1.8L15 15H9l-1.6 1.8A3 3 0 0 1 2 15v-3a4 4 0 0 1 4-4zM7 11v3M5.5 12.5h3M16 12h.01M18 13.5h.01"/></svg>Jeu vidéo</h4><p><i>GTA VI</i> sort la même semaine : l’AP s’interroge, puis parle de réponse du marché.</p><span class="lv lv-tie">AP</span></div>
+      <div class="node" style="grid-area:e"><h4><svg viewBox="0 0 24 24"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>Roman</h4><p>Le film adapte le roman de Suzanne Collins publié en 2025.</p><span class="lv lv-ctx">Contexte, hors fiche</span></div>
+      <div class="node" style="grid-area:f"><h4><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg>Ce webdocumentaire</h4><p>Texte, données, images et interactions : une forme plurimédia qui recompose le récit.</p><span class="lv lv-ctx">R308</span></div>
+    </div>
+
+    <div class="c5">
+      <div data-rv>
+        <span class="lb2">Lecture R304 · Participation et fan studies</span>
+        <h3 style="font:700 clamp(22px,2.2vw,28px)/1.2 var(--serif)">Le public adhère, la critique hésite</h3>
+        <div class="defs">
+          <div><b>Participation :</b> le spectateur devient consommateur actif et contributeur, via les notes d’utilisateurs, les wikis et les agrégateurs communautaires.</div>
+          <div><b>Fan studies :</b> l’engagement des communautés de fans autour d’une franchise, sur des plateformes comme Fandom ou Archive of Our Own.</div>
+        </div>
+        <p style="color:var(--ink2)">L’écart entre la critique professionnelle et l’adhésion du public, avec un CinemaScore supérieur à celui du film précédent et la mobilisation du public jeune soulignée par l’AP, montre le poids des communautés de fans dans la dynamique d’ouverture.</p>
+        <div class="exb"><span class="ded">Exemple précis</span><b>27 à 28 points d’écart</b> entre le score public Rotten Tomatoes (94–95&nbsp;%) et le score critique (67&nbsp;% sur 167 avis au 03/12). Limite : le score public agrège des volontaires, souvent déjà fans.</div>
+      </div>
+      <div class="card rv" data-rv style="--d:1">
+        <div class="gauges">
+          <div class="gauge"><div class="gw"><div id="gPub"></div><span class="gn">94–95&nbsp;%</span></div><p>Public Rotten Tomatoes<br><span style="color:var(--mute)">Box Office Pro, kino.de</span></p></div>
+          <div class="gauge"><div class="gw"><div id="gCrit"></div><span class="gn">67&nbsp;%</span></div><p>Critiques, 167 avis<br><span style="color:var(--mute)">Pixel Twelve, 03/12</span></p></div>
+        </div>
+        <div>
+          <div class="row"><div class="hd"><span>CinemaScore, public de la sortie</span><b>A- contre B+</b></div></div>
+          <div class="ladder" role="img" aria-label="Échelle CinemaScore : Sunrise on the Reaping obtient A-, le film précédent B+">
+            <span>C</span><span>C+</span><span>B-</span><span>B</span><span class="prev" data-tip="Film précédent : B+" tabindex="0">B+<em>Précédent</em></span><span class="me" data-tip="Sunrise on the Reaping : A-&#10;Box Office Pro · tiers / officiel" tabindex="0">A-<em>Sunrise</em></span><span>A</span><span>A+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SOURCES ========== -->
+<section id="sources" class="band" aria-labelledby="hsrc">
+  <div class="wrap">
+    <header class="ch">
+      <div data-rv><p class="chn">Traçabilité</p><h2 class="t" id="hsrc">Inventaire complet des sources</h2></div>
+      <p class="lead" data-rv style="--d:1;margin:0">Toutes les sources citées par la fiche Sujet 11 (relevée le 03/12/2026) et la grille R304, avec leur statut et les chapitres où elles servent.</p>
+    </header>
+    <div class="scroll"><table class="stack" id="srcT"><thead><tr><th>Source</th><th>Type et statut</th><th>Données tirées</th><th>Chapitres</th></tr></thead><tbody></tbody></table></div>
+    <details class="reg">
+      <summary>Registre des chiffres : valeur, périmètre, date, source, niveau</summary>
+      <div class="in2">
+        <div class="filters" id="filters" role="group" aria-label="Filtrer par niveau"></div>
+        <div class="scroll"><table class="stack" id="regT"><thead><tr><th>Donnée</th><th style="text-align:right">Valeur</th><th>Périmètre</th><th>Date</th><th>Source</th><th>Niveau</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div>
+      <h2>Liens directs</h2>
+      <ul>
+        <li><a href="https://www.the-numbers.com/movie/Hunger-Games-The-Sunrise-on-the-Reaping-(2026)">The Numbers</a></li>
+        <li><a href="https://www.rottentomatoes.com/m/the_hunger_games_sunrise_on_the_reaping/reviews">Rotten Tomatoes</a></li>
+        <li><a href="https://www.boxofficepro.fr/box-office-us-hunger-games-maintient-sa-moisson-dans-un-marche-au-ralenti/">Boxoffice Pro</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/The_Hunger_Games:_Sunrise_on_the_Reaping">Wikipédia</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Crédits images</h2>
+      <ul>
+        <li>Affiches : © Lionsgate, via Wikipédia, usage pédagogique.</li>
+        <li>Joseph Zada : Bookishfanatic, CC0 · Mckenna Grace : Kevin Paul, CC BY 4.0 · Ben Wang et Elle Fanning : Gage Skidmore, CC BY-SA 3.0</li>
+        <li>Jesse Plemons : Raph_PH, CC BY 4.0 · Ralph Fiennes : Raph_PH, CC BY 2.0 · Kieran Culkin : Bryan Berlin, CC BY-SA 4.0 · Maya Hawke : Justin Higuchi, CC BY 4.0</li>
+      </ul>
+    </div>
+    <div>
+      <h2>À propos</h2>
+      <p>Webdocumentaire réalisé pour R304 Culture numérique et R308 Écriture multimédia et narration, BUT MMI 2, IUT de Meaux. Données arrêtées au 03/12/2026.</p>
+      <p>Site d’analyse universitaire non officiel, sans lien avec Lionsgate. Raccourcis : 1 à 5 pour les chapitres, T pour le chrono.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="tip" role="tooltip" hidden></div>
+<div id="chrono" hidden role="timer" aria-live="off"><span id="cv">05:00</span><button id="cgo" type="button">Démarrer</button><button id="crs" type="button" aria-label="Remettre à 5 minutes">↺</button><button id="ccl" type="button" aria-label="Fermer le chrono">×</button></div>
+
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
+const f=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:1});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
+
+/* ---------- données ---------- */
+const SAGA=[
+ {rel:1,story:3,img:'2012-hunger-games',fr:'Hunger Games',en:'The Hunger Games',date:'23/03/2012',y:2012,jx:'74ᵉ Jeux',open:'152,5 M$',src:'Koimoi'},
+ {rel:2,story:4,img:'2013-catching-fire',fr:'L’Embrasement',en:'Catching Fire',date:'22/11/2013',y:2013,jx:'75ᵉ Jeux',open:'158 M$',src:'Koimoi'},
+ {rel:3,story:5,img:'2014-mockingjay-1',fr:'La Révolte, partie 1',en:'Mockingjay – Part 1',date:'21/11/2014',y:2014,jx:'Révolte',open:'121,9 M$',src:'Koimoi'},
+ {rel:4,story:6,img:'2015-mockingjay-2',fr:'La Révolte, partie 2',en:'Mockingjay – Part 2',date:'20/11/2015',y:2015,jx:'Chute du Capitole',open:null},
+ {rel:5,story:1,img:'2023-ballad',fr:'La Ballade du serpent et de l’oiseau chanteur',en:'The Ballad of Songbirds & Snakes',date:'17/11/2023',y:2023,jx:'10ᵉ Jeux',open:'44,6 M$',src:'fiche'},
+ {rel:6,story:2,img:'2026-sunrise',fr:'Lever de soleil sur la moisson',en:'Sunrise on the Reaping',date:'20/11/2026',y:2026,jx:'50ᵉ Jeux',open:'119,3 M$',src:'The Numbers',me:1}];
+const TRIB=[
+ ['haymitch-joseph-zada','Haymitch Abernathy','Joseph Zada','District 12 · tribut','12','46% 50%'],
+ ['maysilee-mckenna-grace','Maysilee Donner','Mckenna Grace','District 12 · tribut','12','50% 22%'],
+ ['wyatt-ben-wang','Wyatt Callow','Ben Wang','District 12 · tribut','12','50% 20%'],
+ ['wiress-maya-hawke','Wiress','Maya Hawke','District 3','3','50% 28%'],
+ ['effie-elle-fanning','Effie Trinket','Elle Fanning','Capitole','C','50% 22%'],
+ ['plutarch-jesse-plemons','Plutarch Heavensbee','Jesse Plemons','Capitole','C','42% 16%'],
+ ['caesar-kieran-culkin','Caesar Flickerman','Kieran Culkin','Capitole · présentateur','C','50% 25%'],
+ ['snow-ralph-fiennes','Coriolanus Snow','Ralph Fiennes','Président de Panem','P','50% 22%']];
+const MSL=[
+ ['17/11','Fin de l’embargo critique','69 à 70 % sur Rotten Tomatoes, 56 sur Metacritic.','tie','Presse','World of Reel'],
+ ['20/11','Sortie en salles','Sortie officielle en Amérique du Nord, 4 018 salles.','tie','Presse','Moviefone, The Numbers'],
+ ['22/11','Estimations du dimanche','120 M$ AdN · 105 M$ international · 225 M$ monde.','est','Estimation','Box Office Pro, AP via ABC News 4'],
+ ['24/11','Chiffres revus','119,3 M$ AdN · 224,3 M$ monde.','tie','Presse','Koimoi'],
+ ['25/11','Mercredi','15 M$ en Amérique du Nord, veille de Thanksgiving.','tie','Presse','Malay Mail'],
+ ['26/11','Thanksgiving','11,6 M$ le jeudi (TheWrap). Cumul 148,1 M$, projection > 85 M$ sur 5 jours, soit 233 M$.','est','Projection','Business Today']];
+const SRC=[
+ ['Fiche Sujet 11 · R304 / R308','Document pédagogique de référence','Synthèse du film, grille Officiel / Presse ou tiers / Estimation, règles de vérification, contradictions','1 à 5'],
+ ['Grille R304 (eval.md)','Grille théorique et méthodologie','Lectures information / désinformation, transmédia, participation, fan studies ; angles synthèse, citation, infographie','1, 3, 4, 5'],
+ ['The Numbers','Base de données, agrégateur (tiers)','Sortie 20/11 (18/11 dans le tableau de saga), budget 185 M$, ouverture 119 318 775 $','1 à 4'],
+ ['Moviefone','Média cinéma (presse)','Sortie 20/11, budget 185 M$, classement 3ᵉ de la saga (contradiction)','2, 3, 4'],
+ ['Box Office Pro','Cabinet et média professionnel (estimation, presse)','Estimations du 22/11 (120 / 105 / 225 M$), IMAX 26,4 M$, fourchette Thanksgiving, CinemaScore, score public','2 à 5'],
+ ['Koimoi','Média cinéma (presse)','Chiffres revus du 24/11 (119,3 et 224,3 M$), international 5 jours et 67 marchés, classement 4ᵉ','2, 3, 4'],
+ ['AP via ABC News 4','Agence de presse','Estimations du 22/11, concurrence de GTA VI, public jeune (Obsession)','1, 2, 5'],
+ ['World of Reel','Média cinéma (presse)','Fin d’embargo le 17/11 : 69 à 70 % RT, 56 Metacritic','2, 5'],
+ ['Business Today','Média économique (presse, estimation)','Cumul 148,1 M$, projection > 85 M$ sur 5 jours, 233 M$','2, 3'],
+ ['TheWrap','Média professionnel (presse)','Jeudi de Thanksgiving : 11,6 M$','2'],
+ ['Malay Mail','Média généraliste (presse)','Mercredi 25/11 : 15 M$','2'],
+ ['FandomWire','Média pop culture (presse)','RT 76 % sur 96 avis','3, 4'],
+ ['kino.de','Média cinéma (presse)','RT 68 % sur 136 avis, public 94 ou 95 %','3, 4, 5'],
+ ['Pixel Twelve','Média (presse)','RT 67 % sur 167 avis','3, 4'],
+ ['Fiction Horizon, CinemaBlend','Médias critiques (presse)','Réception critique contrastée','1'],
+ ['Rotten Tomatoes, Metacritic, CinemaScore','Plateformes de notation (tiers)','RT 67–76 %, Metacritic 56, public 94–95 %, CinemaScore A- contre B+','2 à 5'],
+ ['Wikipédia, Wikimedia Commons','Encyclopédie (tiers, hors fiche)','Dates de sortie de la saga, affiches, photos des interprètes','Saga']];
+const REG=[
+ ['Budget de production, hors marketing','185 M$','Production','—','Moviefone, The Numbers','tie'],
+ ['Ouverture Amérique du Nord','120 M$','ven. 20 → dim. 22/11, 4 018 salles','22/11','Box Office Pro','est'],
+ ['Ouverture Amérique du Nord','119 318 775 $','ven. 20 → dim. 22/11 (agrégateur, constaté)','relevé 03/12','The Numbers','tie'],
+ ['Avant-premières du jeudi','21 M$','jeu. 19/11, incluses dans le vendredi','19/11','The Numbers','tie'],
+ ['Vendredi, avant-premières incluses','55,6 M$','ven. 20/11','20/11','The Numbers','tie'],
+ ['Détail du week-end','56 + 36,3 + 27,7 M$','ven., sam., dim. (total 120 M$)','22/11','Fiche Sujet 11','est'],
+ ['International','105 M$','week-end, 84 territoires','22/11','Box Office Pro','est'],
+ ['International','105 M$','5 jours, 67 marchés','24/11','Koimoi','tie'],
+ ['Monde','225 M$','AdN 3 jours + international','22/11','Box Office Pro, AP','est'],
+ ['Monde','224,3 M$','AdN 3 jours + international 5 jours','24/11','Koimoi','tie'],
+ ['IMAX, monde','26,4 M$','week-end d’ouverture','22/11','Box Office Pro','est'],
+ ['Mercredi','15 M$','AdN, mer. 25/11','25/11','Malay Mail','tie'],
+ ['Jeudi de Thanksgiving','11,6 M$','AdN, jeu. 26/11','26/11','TheWrap','tie'],
+ ['Cumul domestique','148,1 M$','AdN','vers le 26/11','Business Today','tie'],
+ ['Thanksgiving, projection','> 85 M$','AdN, 5 jours','vers le 26/11','Business Today','est'],
+ ['Thanksgiving, fourchette','70 à 85 M$','AdN, 5 jours','avant le 25/11','Box Office Pro','est'],
+ ['Cumul fin de week-end','233 M$','AdN, au 29/11','vers le 26/11','Business Today','est'],
+ ['Critiques Rotten Tomatoes','69 à 70 %','fin d’embargo','17/11','World of Reel','tie'],
+ ['Metacritic','56','fin d’embargo','17/11','World of Reel','tie'],
+ ['Critiques Rotten Tomatoes','76 %','96 avis','n. c.','FandomWire','tie'],
+ ['Critiques Rotten Tomatoes','68 %','136 avis','n. c.','kino.de','tie'],
+ ['Critiques Rotten Tomatoes','67 %','167 avis','03/12','Pixel Twelve','tie'],
+ ['Public Rotten Tomatoes','94 %','spectateurs','n. c.','Box Office Pro','tie'],
+ ['Public Rotten Tomatoes','95 %','spectateurs','n. c.','kino.de','tie'],
+ ['CinemaScore','A- (précédent : B+)','public de la sortie','ouverture','Box Office Pro','off'],
+ ['Ouverture du film précédent','44,6 M$','AdN','2023','Fiche Sujet 11','tie'],
+ ['Ouvertures de la saga','158 · 152,5 · 121,9 M$','Catching Fire · Hunger Games · Mockingjay 1','—','Koimoi','tie'],
+ ['Rang dans la saga','3ᵉ','ouvertures AdN','—','Moviefone','tie'],
+ ['Rang dans la saga','4ᵉ','ouvertures AdN','—','Koimoi','tie'],
+ ['Date de sortie','20/11/2026','fiche du film','—','The Numbers, Moviefone','tie'],
+ ['Date de sortie','18/11/2026','tableau de la saga','—','The Numbers','tie']];
+const LV={off:['lv-off','Officiel'],tie:['lv-tie','Presse ou tiers'],est:['lv-est','Estimation']};
+
+/* ---------- rendu ---------- */
+$('#sagaList').innerHTML=SAGA.map((s,i)=>`<article class="film${s.me?' me':''}" data-rel="${s.rel}" data-story="${s.story}" style="order:${s.rel};--d:${i}">
+  <span class="yr">${s.y}</span><span class="jx">${s.jx}</span>${s.me?'<span class="tagme">Le film étudié</span>':''}
+  <div class="poster"><img src="images/affiches/${s.img}.jpg" alt="Affiche de ${esc(s.en)}" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="phx">${esc(s.fr)}</span></div>
+  <h3>${esc(s.fr)}</h3><p class="en">${esc(s.en)}</p>
+  <dl><dt>Sortie</dt><dd>${s.date}</dd><dt>Récit</dt><dd>${s.jx}</dd><dt>Ouverture</dt><dd>${s.open?`<b>${s.open}</b> · ${s.src}`:'non chiffrée'}</dd></dl></article>`).join('');
+$('#trGrid').innerHTML=TRIB.map((t,i)=>`<figure class="trib" tabindex="0" style="--d:${i}"><div class="ph"><img src="images/personnages/${t[0]}.jpg" alt="${esc(t[2])}, interprète de ${esc(t[1])}" loading="lazy" style="object-position:${t[5]}" onerror="this.style.display='none'"><span class="dn" aria-hidden="true">${t[4]}</span></div><figcaption><span class="di">${t[3]}</span><b>${t[1]}</b><span class="ac">${t[2]}</span></figcaption></figure>`).join('');
+$('#frise').innerHTML=MSL.map((m,i)=>`<article class="card ms" data-m="${i+1}" tabindex="0" style="--d:${i};padding:14px;gap:6px;font-size:14.5px"><div style="display:flex;align-items:center;gap:10px"><span style="width:24px;height:24px;border-radius:50%;border:1.5px solid var(--c-off);display:grid;place-items:center;font:600 13px var(--sans)">${i+1}</span><time style="font:500 14px var(--mono);color:var(--amber)">${m[0]}</time></div><h4 style="margin:0;font-size:15px">${m[1]}</h4><p style="margin:0;color:var(--ink2)">${esc(m[2])}</p><p style="margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--mute)"><span class="lv ${LV[m[3]][0]}">${m[4]}</span>${m[5]}</p></article>`).join('');
+$('#srcT tbody').innerHTML=SRC.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+{const X=v=>`${(v-50)/50*100}%`;const C=[[70,'17/11 · World of Reel'],[76,'96 avis · FandomWire'],[68,'136 avis · kino.de'],[67,'167 avis, 03/12 · Pixel Twelve']],P=[[94,'Box Office Pro'],[95,'kino.de']];
+ let h=`<div class="ln" style="top:30px"></div><div class="ln" style="top:76px"></div><div class="gap" style="top:53px;left:${X(67)};width:${(94-67)/50*100}%"></div><span class="lb" style="top:57px;left:${X(80.5)};color:var(--ink2);font-weight:500">écart de 27–28 pts</span>`;
+ C.forEach(([v,t])=>h+=`<span class="mk" style="top:30px;left:${X(v)};background:var(--c-off)" data-tip="Critiques : ${v} %\n${t}" tabindex="0"></span>`);
+ P.forEach(([v,t])=>h+=`<span class="mk" style="top:76px;left:${X(v)};background:var(--c-tie)" data-tip="Public : ${v} %\n${t}" tabindex="0"></span>`);
+ h+=`<span class="lb" style="top:2px;left:${X(67)}">67</span><span class="lb" style="top:2px;left:${X(76)}">76</span><span class="lb" style="top:86px;left:${X(94.5)}">94–95</span>`;
+ h+=[50,60,70,80,90,100].map(v=>`<span class="lb" style="top:108px;left:${X(v)};font-weight:400;color:var(--mute);${v===50?'transform:none':v===100?'transform:translateX(-100%)':''}">${v}${v===100?' %':''}</span>`).join('');
+ $('#strip').innerHTML=h}
+
+/* ---------- scène du héros ---------- */
+{let s='';for(let a=-84;a<=84;a+=12)s+=`<polygon points="0,0 -18,-1200 18,-1200" transform="rotate(${a})"/>`;$('#rays').insertAdjacentHTML('beforeend',s)}
+{let s='',seed=11,x=-20;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+ while(x<1640){const h=60+r()*120,w=h*.36,b=884+r()*10;s+=`<path d="M${x.toFixed(0)} ${(b-h).toFixed(0)}L${(x+w/2).toFixed(0)} ${b.toFixed(0)}H${(x-w/2).toFixed(0)}Z"/>`;x+=16+r()*24}
+ $('#forest').innerHTML=s}
+if(reduce)$$('animateTransform').forEach(a=>a.remove());
+
+/* braises */
+{const cv=$('#embers'),cx=cv.getContext('2d');let W=0,H=0,P=[],on=false,raf=0;const dpr=Math.min(2,devicePixelRatio||1);
+ const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
+ const mk=init=>({x:Math.random()*W,y:init?Math.random()*H:H+10,r:Math.random()*1.7+.5,vy:-(Math.random()*.55+.2),vx:(Math.random()-.5)*.3,a:Math.random()*.6+.35,p:Math.random()*6.3});
+ const step=()=>{cx.clearRect(0,0,W,H);cx.shadowColor='rgba(242,140,50,.9)';cx.shadowBlur=8;
+   for(const p of P){p.y+=p.vy;p.x+=p.vx+Math.sin(p.y/45+p.p)*.25;if(p.y<-10)Object.assign(p,mk(false));
+     const al=p.a*Math.max(0,Math.min(1,p.y/(H*.5)));cx.beginPath();cx.fillStyle=`rgba(255,${150+((p.p*20)|0)},70,${al.toFixed(3)})`;cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}
+   raf=requestAnimationFrame(step)};
+ if(!reduce){size();P=Array.from({length:Math.round(Math.min(90,W/14))},()=>mk(true));addEventListener('resize',size);
+   new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;raf=requestAnimationFrame(step)}else if(!v&&on){on=false;cancelAnimationFrame(raf)}}).observe($('#c1'))}}
+
+/* affiche inclinable */
+{const h=$('#c1'),t=$('#ptilt');if(t&&!reduce&&matchMedia('(pointer:fine)').matches){h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  t.style.setProperty('--ry',(x*18).toFixed(2)+'deg');t.style.setProperty('--rx',(-y*12).toFixed(2)+'deg');t.style.setProperty('--sx',(50+x*80)+'%');t.style.setProperty('--sy',(50+y*80)+'%')});
+  h.addEventListener('pointerleave',()=>{t.style.removeProperty('--ry');t.style.removeProperty('--rx')})}}
+
+/* compteurs */
+const count=el=>{if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.to,pre=el.dataset.pre||'',dec=to%1?1:0;
+  if(reduce){el.textContent=pre+f(to);return}const t0=performance.now(),d=1700;
+  const tick=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=pre+(to*e).toLocaleString('fr-FR',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+setTimeout(()=>$$('.three .cu').forEach(count),reduce?0:1300);
+
+/* ---------- infobulle ---------- */
+const tip=$('#tip');
+const showTip=el=>{const t=el.getAttribute('data-tip');if(!t)return;tip.textContent=t;tip.hidden=false;
+  const r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;let x=r.left+r.width/2-tw/2;x=Math.max(8,Math.min(innerWidth-tw-8,x));let y=r.top-th-10;if(y<8)y=r.bottom+10;
+  tip.style.left=x+'px';tip.style.top=y+'px'};
+document.addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el)showTip(el)});
+document.addEventListener('pointerout',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&!(e.relatedTarget&&el.contains(e.relatedTarget)))tip.hidden=true});
+document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el)showTip(el);else tip.hidden=true});
+document.addEventListener('focusout',()=>{tip.hidden=true});
+addEventListener('scroll',()=>{tip.hidden=true},{passive:true});
+
+/* ---------- chronologie ---------- */
+const DAILY=[{d:20,v:56,pre:21,t:'Vendredi 20/11 : 56 M$\ndont 21 M$ d’avant-premières (jeudi 19/11)\nThe Numbers : 55,6 M$'},{d:21,v:36.3,t:'Samedi 21/11 : 36,3 M$\nDétail du week-end'},{d:22,v:27.7,t:'Dimanche 22/11 : 27,7 M$\nDétail du week-end'},{d:25,v:15,t:'Mercredi 25/11 : 15 M$\nMalay Mail · presse'},{d:26,v:11.6,t:'Jeudi 26/11, Thanksgiving : 11,6 M$\nTheWrap · presse'}];
+const CUM=[{d:20,v:56,t:'Cumul au soir du 20/11 : 56 M$'},{d:21,v:92.3,t:'Cumul au soir du 21/11 : 92,3 M$'},{d:22,v:119.3,t:'Ouverture constatée : 119,3 M$\nThe Numbers · agrégateur'},{d:24,v:148.1,t:'Cumul domestique : 148,1 M$\nBusiness Today, publié vers le 26/11\nPlacé au mardi 24/11 par déduction'}];
+const PINS=[17,20,22,24,25,26];
+const WD=['mar','mer','jeu','ven','sam','dim','lun','mar','mer','jeu','ven','sam','dim'];
+let hlPin=0;
+const rb=(x,y,w,h)=>{const r=Math.min(4,h,w/2);return `M${x} ${y+h}V${y+r}Q${x} ${y} ${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h}Z`};
+function drawTime(){
+  const s=$('#chTime'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const nar=W<600,m={l:nar?34:48,r:nar?8:16,t:52,b:50},pw=W-m.l-m.r,ph=H-m.t-m.b,bw=pw/13;
+  const X=d=>m.l+(d-17+.5)*bw,XE=d=>m.l+(d-17+1)*bw,Y=v=>m.t+ph-v/250*ph;
+  let g=`<defs><pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#2a241f"/><rect width="2.5" height="6" fill="#8d847b"/></pattern></defs>`;
+  const band=(a,b,lab)=>{const x0=m.l+(a-17)*bw,x1=m.l+(b-16)*bw;return `<rect x="${x0}" y="${m.t}" width="${x1-x0}" height="${ph}" fill="#f2b552" opacity=".045"/><text x="${x0+6}" y="${m.t+18}" class="bl">${lab}</text>`};
+  g+=band(20,22,nar?'Ouverture':'Week-end d’ouverture')+band(25,29,nar?'Thanksgiving':'Thanksgiving · 5 jours');
+  for(let v=0;v<=250;v+=50){const y=Y(v);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" class="gl"/><text x="${m.l-8}" y="${y+4}" class="tk" text-anchor="end">${v}</text>`}
+  g+=`<text x="${m.l-8}" y="${m.t-34}" class="tk" text-anchor="end">M$</text>`;
+  for(let d=17;d<=29;d++){g+=`<text x="${X(d)}" y="${H-m.b+20}" class="tk" text-anchor="middle">${d}</text>`;if(!nar||d%2)g+=`<text x="${X(d)}" y="${H-m.b+38}" class="tk2" text-anchor="middle">${nar?WD[d-17][0]:WD[d-17]}</text>`}
+  const bwid=Math.min(24,bw*.56),y0=Y(0);
+  DAILY.forEach((o,i)=>{const x=X(o.d)-bwid/2,yt=Y(o.v),dl=`style="transition-delay:${(i*.12).toFixed(2)}s"`;
+    if(o.pre){const yp=Y(o.pre);g+=`<rect class="gb" ${dl} x="${x}" y="${yp}" width="${bwid}" height="${y0-yp}" fill="url(#ht)"/><path class="gb" ${dl} d="${rb(x,yt,bwid,yp-2-yt)}" fill="#6a625b"/>`}
+    else g+=`<path class="gb" ${dl} d="${rb(x,yt,bwid,y0-yt)}" fill="#6a625b"/>`;
+    if(!nar)g+=`<text class="pop vl" style="transition-delay:${(.8+i*.12).toFixed(2)}s" x="${X(o.d)}" y="${yt-8}" text-anchor="middle">${f(o.v)}</text>`;
+    g+=`<rect class="hit" x="${X(o.d)-bw/2+1}" y="${yt-22}" width="${bw-2}" height="${y0-yt+22}" data-tip="${esc(o.t)}" tabindex="0"/>`});
+  const pts=CUM.map(o=>[XE(o.d),Y(o.v)]);
+  g+=`<path class="draw" pathLength="1" d="M${pts.map(p=>p.join(' ')).join('L')}" fill="none" stroke="#cf8d25" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const pe=[XE(29),Y(233)],p4=pts[3],p22=pts[2],e120=Y(120);
+  g+=`<g class="late"><path d="M${p4.join(' ')}L${pe.join(' ')}" fill="none" stroke="#d9442a" stroke-width="2" stroke-dasharray="6 5"/><circle cx="${pe[0]}" cy="${pe[1]}" r="6" fill="#0d0b0a" stroke="#d9442a" stroke-width="2"/><text x="${pe[0]-(nar?4:12)}" y="${pe[1]+(nar?24:5)}" class="an" text-anchor="end">≈ 233 ${nar?'proj.':'projetés'}</text></g>`;
+  g+=`<circle class="pop" style="transition-delay:1.6s" cx="${p22[0]}" cy="${e120}" r="9" fill="none" stroke="#d9442a" stroke-width="2" stroke-dasharray="3 3"/>`;
+  pts.forEach((p,i)=>{g+=`<circle class="pop" style="transition-delay:${(.5+i*.45).toFixed(2)}s" cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#cf8d25" stroke="#0d0b0a" stroke-width="2"/>`});
+  g+=`<g class="pop" style="transition-delay:1.7s"><text x="${p22[0]-14}" y="${e120-10}" class="an" text-anchor="end">120 ${nar?'est.':'estimé'}</text><text x="${p22[0]+12}" y="${p22[1]+20}" class="an">119,3${nar?'':' constaté'}</text><text x="${p4[0]-12}" y="${p4[1]-12}" class="an" text-anchor="end">148,1${nar?'':' cumul'}</text></g>`;
+  CUM.forEach((o,i)=>{g+=`<circle class="hit" cx="${pts[i][0]}" cy="${pts[i][1]}" r="13" data-tip="${esc(o.t)}" tabindex="0"/>`});
+  g+=`<circle class="hit" cx="${pe[0]}" cy="${pe[1]}" r="14" data-tip="Projection fin de week-end : 233 M$\n148,1 + plus de 85 M$ · Business Today" tabindex="0"/>`;
+  PINS.forEach((d,i)=>{const x=X(d),y=m.t-24,m0=MSL[i];g+=`<line x1="${x}" x2="${x}" y1="${y+11}" y2="${m.t}" stroke="#3d3631"/><g class="pin${hlPin===i+1?' hl':''}" data-m="${i+1}" data-tip="${esc(m0[0]+' · '+m0[1]+'\n'+m0[2]+'\n'+m0[5])}" tabindex="0"><circle cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y+4.5}" text-anchor="middle">${i+1}</text></g>`});
+  s.innerHTML=g;
+}
+const hlSync=()=>$$('#chTime .pin').forEach(p=>p.classList.toggle('hl',+p.dataset.m===hlPin));
+$$('#frise .ms').forEach(c=>{const on=v=>()=>{hlPin=v?+c.dataset.m:0;hlSync()};c.addEventListener('pointerenter',on(1));c.addEventListener('pointerleave',on(0));c.addEventListener('focus',on(1));c.addEventListener('blur',on(0))});
+const cardSync=e=>{const p=e.target.closest&&e.target.closest('#chTime .pin');$$('#frise .ms').forEach(c=>c.style.borderColor=p&&c.dataset.m===p.dataset.m?'var(--c-off)':'')};
+document.addEventListener('pointerover',cardSync);document.addEventListener('focusin',cardSync);
+
+/* score Rotten Tomatoes */
+const RT=[{k:'Lancement',s:'17/11 · World of Reel',v:70,lo:69},{k:'96 avis',s:'FandomWire',v:76},{k:'136 avis',s:'kino.de',v:68},{k:'167 avis',s:'03/12 · Pixel Twelve',v:67}];
+function drawRT(){
+  const s=$('#chRT');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const nar=W<520,m={l:40,r:nar?30:44,t:16,b:52},pw=W-m.l-m.r,ph=H-m.t-m.b,X=i=>m.l+pw*(i+.5)/4,Y=v=>m.t+ph-(v-50)/50*ph;
+  let g='';
+  for(let v=50;v<=100;v+=10){const y=Y(v);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" class="gl"/><text x="${m.l-8}" y="${y+4}" class="tk" text-anchor="end">${v}</text>`}
+  g+=`<rect x="${m.l}" y="${Y(95)}" width="${pw}" height="${Y(94)-Y(95)}" fill="#5a88d6"/><text x="${m.l+6}" y="${Y(95)-8}" class="an2">Public : 94–95 %</text>`;
+  const pts=RT.map((o,i)=>[X(i),Y(o.v)]);
+  g+=`<path class="draw" pathLength="1" d="M${pts.map(p=>p.join(' ')).join('L')}" fill="none" stroke="#cf8d25" stroke-width="2.5" stroke-linejoin="round"/>`;
+  RT.forEach((o,i)=>{const [x,y]=pts[i];
+    g+=`<g class="pop" style="transition-delay:${(.5+i*.4).toFixed(1)}s"><circle cx="${x}" cy="${y}" r="5" fill="#cf8d25" stroke="#0d0b0a" stroke-width="2"/><text x="${x}" y="${y-14}" class="an" text-anchor="middle">${o.lo?o.lo+'–':''}${o.v} %</text></g>`;
+    g+=`<text x="${x}" y="${H-m.b+20}" class="tk" text-anchor="middle">${o.k}</text><text x="${x}" y="${H-m.b+38}" class="tk2" text-anchor="middle">${nar?o.s.split(' · ').pop():o.s}</text>`;
+    g+=`<circle class="hit" cx="${x}" cy="${y}" r="16" data-tip="${esc(`${o.lo?o.lo+'–':''}${o.v} % · ${o.k}\n${o.s}`)}" tabindex="0"/>`});
+  const xb=pts[3][0]+16;
+  g+=`<g class="late"><path d="M${xb-5} ${Y(67)}H${xb}V${Y(94)}H${xb-5}" fill="none" stroke="#cbc2b3" stroke-width="1.5"/><text x="${xb-9}" y="${Y(82)}" class="an" text-anchor="end">${nar?'27 pts':'27–28 pts'}</text></g>`;
+  s.innerHTML=g;
+}
+
+/* jauges et points */
+const gauge=(el,v,v2)=>{const R=80,P=p=>[100-R*Math.cos(Math.PI*p),100-R*Math.sin(Math.PI*p)].map(n=>n.toFixed(1)).join(' ');
+  const arc=(a,b)=>`M${P(a)}A${R} ${R} 0 0 1 ${P(b)}`;
+  el.innerHTML=`<svg viewBox="0 0 200 112" aria-hidden="true"><path d="${arc(0,1)}" class="gt"/><path d="${arc(0,v/100)}" class="gv" pathLength="1"/>${v2?`<path d="${arc(v/100,v2/100)}" class="gv2"/>`:''}</svg>`};
+gauge($('#gPub'),94,95);gauge($('#gCrit'),67);
+$('#d67').innerHTML=Array.from({length:67},(_,k)=>`<i style="--k:${k}"></i>`).join('');
+$('#d84').innerHTML=Array.from({length:84},(_,k)=>`<i style="--k:${k}"></i>`).join('');
+
+/* écosystème */
+function drawEco(){const box=$('#eco'),svg=$('#ecoL');if(innerWidth<=900){svg.innerHTML='';return}
+  const R=box.getBoundingClientRect(),c=$('.ctr',box).getBoundingClientRect(),cx=c.left+c.width/2-R.left,cy=c.top+c.height/2-R.top;
+  svg.innerHTML=$$('.node:not(.ctr)',box).map((n,i)=>{const r=n.getBoundingClientRect(),x=r.left+r.width/2-R.left,y=r.top+r.height/2-R.top,d=`M${cx.toFixed(1)} ${cy.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}`;
+    return `<path class="flow" d="${d}"/>${reduce?'':`<circle r="3.5" fill="#f2b552"><animateMotion dur="${(2.4+i*.3).toFixed(1)}s" repeatCount="indefinite" path="${d}"/></circle>`}`}).join('')}
+
+/* étiquettes qui ne tiennent pas */
+function fitLabels(){$$('[data-f]').forEach(sp=>{const seg=sp.closest('.sg,.fl');if(!seg||!seg.offsetParent)return;
+  sp.textContent=sp.dataset.f;const cs=getComputedStyle(seg),room=seg.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-4;
+  if(sp.scrollWidth>room){sp.textContent=sp.dataset.s||'';if(sp.scrollWidth>room)sp.textContent=''}})}
+
+/* onglets */
+const tabs=$$('[role=tab]');
+function sel(t,focus){tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!on});
+  if(focus)t.focus();const p=$('#'+t.getAttribute('aria-controls'));p.classList.remove('in');
+  requestAnimationFrame(()=>{drawRT();fitLabels();requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('in')))})}
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>sel(b));b.addEventListener('keydown',e=>{const k=e.key;let j=null;
+  if(k==='ArrowRight')j=(i+1)%tabs.length;else if(k==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;else if(k==='Home')j=0;else if(k==='End')j=tabs.length-1;
+  if(j!==null){e.preventDefault();sel(tabs[j],true)}})});
+$('#dblBtn').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);$('#eqbox').classList.toggle('dbl',on)});
+
+/* frise de la saga : ordre de sortie ou de l’histoire */
+$$('.sgbtn').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.m,cards=$$('#sagaList .film'),first=new Map(cards.map(c=>[c,c.getBoundingClientRect()]));
+  $('#saga').dataset.mode=m;cards.forEach(c=>c.style.order=m==='story'?c.dataset.story:c.dataset.rel);
+  $$('.sgbtn').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#sagaList').scrollTo({left:0,behavior:reduce?'auto':'smooth'});
+  if(reduce||!Element.prototype.animate)return;cards.forEach((c,i)=>{const a=first.get(c),z=c.getBoundingClientRect(),dx=a.left-z.left,dy=a.top-z.top;if(!dx&&!dy)return;
+    c.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:800,easing:'cubic-bezier(.2,.7,.2,1)',delay:i*30})})}));
+
+/* registre */
+let flt='all';
+function renderReg(){$('#regT tbody').innerHTML=REG.filter(r=>flt==='all'||r[5]===flt).map(r=>`<tr><td>${esc(r[0])}</td><td class="num">${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td><span class="lv ${LV[r[5]][0]}">${r[0]==='CinemaScore'?'Tiers / officiel':LV[r[5]][1]}</span></td></tr>`).join('');
+  $$('#filters .btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===flt))}
+$('#filters').innerHTML=[['all','Tout'],['off','Officiel'],['tie','Presse ou tiers'],['est','Estimation']].map(([k,t])=>`<button class="btn" data-k="${k}" aria-pressed="false">${t} (${k==='all'?REG.length:REG.filter(r=>r[5]===k).length})</button>`).join('');
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('.btn');if(b){flt=b.dataset.k;renderReg()}});
+renderReg();
+
+/* apparition au défilement */
+const reveal=t=>{t.classList.add('in');$$('.cu',t).forEach(count)};
+const io=('IntersectionObserver' in window)&&!reduce?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){reveal(en.target);io.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
+$$('[data-rv],.rv,.fig,.stg').forEach(el=>{const tp=el.closest('.tp');if(tp&&tp.id!=='p1')return;if(tp&&el!==tp)return;io?io.observe(el):reveal(el)});
+$$('.card').forEach(el=>{if(!el.closest('.tp')&&!el.matches('[data-rv],.rv')){io?io.observe(el):reveal(el)}});
+if(io)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){setTimeout(drawEco,1000);o.disconnect()}}).observe($('#eco'));
+
+/* navigation : progression, lien actif, clavier */
+const prog=$('#prog'),links=$$('.top nav a');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.transform=`scaleX(${(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)).toFixed(4)})`},{passive:true});
+const nio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['c1','saga','c2','c3','c4','c5','sources'].forEach(id=>nio.observe($('#'+id)));
+
+/* chrono de soutenance */
+const ch=$('#chrono'),cvv=$('#cv'),go=$('#cgo');let left=300,end=0,iv=0;
+const paint=()=>{const s=Math.max(0,Math.ceil(left));cvv.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');ch.classList.toggle('warn',s<=60&&s>0);ch.classList.toggle('over',s===0)};
+const stop=()=>{clearInterval(iv);iv=0;go.textContent='Reprendre'};
+go.addEventListener('click',()=>{if(iv){left=(end-Date.now())/1000;stop();return}if(left<=0)left=300;end=Date.now()+left*1000;go.textContent='Pause';iv=setInterval(()=>{left=(end-Date.now())/1000;if(left<=0){left=0;stop();go.textContent='Terminé'}paint()},250);paint()});
+$('#crs').addEventListener('click',()=>{clearInterval(iv);iv=0;left=300;go.textContent='Démarrer';paint()});
+const toggleChrono=()=>{ch.hidden=!ch.hidden};
+$('#ccl').addEventListener('click',()=>{ch.hidden=true});$('#chronoBtn').addEventListener('click',toggleChrono);
+
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))return;
+  if(/^[1-5]$/.test(e.key)){e.preventDefault();$('#c'+e.key).scrollIntoView({behavior:reduce?'auto':'smooth'})}
+  else if(e.key==='t'||e.key==='T'){e.preventDefault();toggleChrono()}});
+
+/* dessin réactif */
+const draw=()=>{drawTime();drawRT();fitLabels();drawEco()};
+const ro=new ResizeObserver(draw);ro.observe($('#chTime'));ro.observe($('#chRT'));ro.observe(document.body);
+draw();
+if(document.fonts)document.fonts.ready.then(draw);
+addEventListener('load',draw);
+}
+</script>
+</body>
+</html>
